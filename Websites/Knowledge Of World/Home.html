@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diploma In ECE</title>
+ <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  >
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+}
+
+/* Top Container */
+.header{
+    background:#111;
+    border:2px solid #00cc44;
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:30px;
+    box-shadow:0 0 12px rgba(0,204,68,.25);
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.header-text{
+    text-align:left;
+}
+
+.subtitle{
+    color:#00cc44;
+    font-size:15px;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+.title{
+    color:#fff;
+    font-size:34px;
+    font-weight:bold;
+}
+
+
+/* Adjustable icon size */
+.header-icon{
+    color:#00cc44;
+    font-size:48px;   /* Change this to any size (32px, 40px, 60px, etc.) */
+}
+
+
+/* Semester Buttons */
+.semester-btn{
+    display:block;
+    width:100%;
+      background:#000;
+    color:#fefffe;
+    text-decoration:none;
+    text-align:center;
+    padding:16px;
+    margin:14px 0;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    border:2px solid #00cc44;
+    transition:.25s;
+    
+}
+
+.semester-btn:hover{
+     background:#00cc44;
+    color:#000;
+}
+
+.semester-btn:active{
+    transform:scale(.98);
+}
+
+.new-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #e68405, #ffbb00);
+      border-radius: 999px;
+      overflow: hidden;
+      animation: badge-pop 2.4s ease-in-out infinite;
+    }
+
+    /* Sweeping shine effect */
+    .new-badge::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: badge-shine 2.4s ease-in-out infinite;
+    }
+
+    @keyframes badge-pop {
+      0%, 80%, 100% {
+        transform: scale(1);
+      }
+      33% {
+        transform: scale(1);
+      }
+      66% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes badge-shine {
+      0%, 65% {
+        left: -75%;
+      }
+      100% {
+        left: 130%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .new-badge,
+      .new-badge::after {
+        animation: none;
+      }
+    }
+
+
+    
+/* =========================================
+   BUTTON
+========================================= */
+.add-terminal-button{
+
+width:50px;
+
+height:50px;
+
+margin:20px auto;
+
+border-radius:50%;
+
+border:2px solid #00cc44;
+
+background:#071b0e;
+
+color:#00cc44;
+
+background:#00cc44;
+
+color:#000;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+cursor:pointer;
+
+transition:.3s;
+
+box-shadow:
+    0 0 20px rgba(0,204,68,.12);
+
+
+  position: absolute;
+
+  top: 600px;
+
+  right: 20px;
+
+    
+}
+
+.add-terminal-button:hover{
+
+transform:scale(1.04);
+
+background:#071b0e;
+
+color:#00cc44;
+
+box-shadow:
+    0 0 30px rgba(0,204,68,.35);
+}
+
+.add-terminal-button i{
+
+font-size:30px;
+
+margin-bottom:12px;
+}
+
+.add-terminal-button span{
+
+font-size:15px;
+
+font-weight:bold;
+}
+
+
+
+.fa-solid.fa-plus {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <div class="header-text">
+        <div class="subtitle">After 10th</div>
+        <div class="title">Diploma In ECE</div>
+    </div>
+
+    <i class="fa-solid fa-tower-cell header-icon"></i>
+
+</div>
+
+    <a href="Home2.html" class="semester-btn">E-RESOURCES</a>
+
+    <a href="TERMINAL-DIV1.html" class="semester-btn">TERMINAL</a>
+
+    <a href="midterm-home.html" class="semester-btn">MID-TERM WINTER 2026</a>
+
+    <a href="assignment.html" class="semester-btn">ASSIGNMENT  <span class="new-badge" aria-label="New">New</span></a>
+
+   
+</div>
+
+<div
+        class="add-terminal-button"
+        id="addTerminalButton"
+      
+        >
+      
+   
+
+    <i class="fa-solid fa-plus"></i>
+    </div>
+
+<script>
+
+  
+addTerminalButton.addEventListener(
+    "click",
+    function(){
+
+      window.location.href = 'Upload.html';
+
+       return;
+    }
+);
+
+
+</script>
+
+</body>
+</html>
