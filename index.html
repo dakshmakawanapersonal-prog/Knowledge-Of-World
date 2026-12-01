@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diploma In ECE</title>
+ <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  ><style>
+    :root {
+        --bg-black: #000000;
+        --card-bg: #111111;
+        --dark-green: #071b0e;
+        --neon-green: #00cc44; 
+        --text-white: #ffffff;
+        --btn-text: #fefffe;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-tap-highlight-color: transparent; /* Removes default blue tap box on mobile */
+    }
+    
+    body {
+        background-color: var(--bg-black);
+        /* Subtle cyber grid background matching your green & black theme */
+        background-image: 
+            radial-gradient(circle at 50% 0%, rgba(0, 204, 68, 0.14) 0%, transparent 65%),
+            linear-gradient(rgba(0, 204, 68, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 204, 68, 0.04) 1px, transparent 1px);
+        background-size: 100% 100%, 26px 26px, 26px 26px;
+        color: var(--text-white);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100dvh;
+        padding: 24px 18px 100px;
+        overflow-x: hidden;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: 420px;
+    }
+    
+    /* Top Header Container */
+    .header {
+        background: linear-gradient(145deg, #141414, #0c0c0c);
+        border: 2px solid var(--neon-green);
+        border-radius: 16px;
+        padding: 22px 20px;
+        margin-bottom: 32px;
+        box-shadow: 0 6px 24px rgba(0, 204, 68, 0.22), inset 0 0 14px rgba(0, 204, 68, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        animation: slideDownFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    
+    /* Subtle light sweep across header */
+    .header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 204, 68, 0.12), transparent);
+        transform: skewX(-20deg);
+        animation: headerShine 5s infinite ease-in-out;
+    }
+    
+    .header-text {
+        text-align: left;
+        z-index: 1;
+    }
+    
+    .subtitle {
+        color: var(--neon-green);
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    /* Live signal dot */
+    .subtitle::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        background: var(--neon-green);
+        border-radius: 50%;
+        box-shadow: 0 0 8px var(--neon-green);
+        animation: blinkDot 1.8s infinite ease-in-out;
+    }
+    
+    .title {
+        color: var(--text-white);
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+    
+    /* Animated Tower Icon */
+    .icon-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1;
+    }
+    
+    .header-icon {
+        color: var(--neon-green);
+        font-size: 44px;
+        filter: drop-shadow(0 0 8px rgba(0, 204, 68, 0.45));
+        animation: iconFloat 3s ease-in-out infinite;
+    }
+    
+    /* Semester Buttons */
+    .semester-btn {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        background: linear-gradient(145deg, #0b0b0b, #000000);
+        color: var(--btn-text);
+        text-decoration: none;
+        text-align: left;
+        padding: 18px 20px;
+        margin: 16px 0;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        border: 2px solid var(--neon-green);
+        box-shadow: 0 4px 15px rgba(0, 204, 68, 0.12);
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(22px);
+        animation: cardSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    
+    /* Staggered entrance animation for mobile */
+    .semester-btn:nth-of-type(1) { animation-delay: 0.12s; }
+    .semester-btn:nth-of-type(2) { animation-delay: 0.24s; }
+    .semester-btn:nth-of-type(3) { animation-delay: 0.36s; }
+    .semester-btn:nth-of-type(4) { animation-delay: 0.48s; }
+    
+    .btn-content {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 2;
+    }
+    
+    .btn-icon {
+        color: var(--neon-green);
+        font-size: 20px;
+        transition: color 0.25s ease, transform 0.25s ease;
+    }
+    
+    .btn-arrow {
+        color: var(--neon-green);
+        font-size: 16px;
+        z-index: 2;
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+    
+    /* Desktop Hover & Mobile Touch States */
+    .semester-btn:hover {
+        background: var(--neon-green);
+        color: var(--bg-black);
+        box-shadow: 0 0 22px rgba(0, 204, 68, 0.45);
+        transform: translateY(-2px);
+    }
+    
+    .semester-btn:hover .btn-icon,
+    .semester-btn:hover .btn-arrow {
+        color: var(--bg-black);
+    }
+    
+    .semester-btn:hover .btn-arrow {
+        transform: translateX(4px);
+    }
+    
+    /* Tactile bounce when tapped on mobile */
+    .semester-btn:active {
+        transform: scale(0.96);
+        background: var(--neon-green);
+        color: var(--bg-black);
+        box-shadow: 0 0 14px rgba(0, 204, 68, 0.6);
+    }
+    
+    .semester-btn:active .btn-icon,
+    .semester-btn:active .btn-arrow {
+        color: var(--bg-black);
+    }
+    
+    /* Touch Ripple Effect */
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(0, 204, 68, 0.35);
+        transform: scale(0);
+        animation: rippleAnim 0.55s linear;
+        pointer-events: none;
+        z-index: 1;
+    }
+    
+    /* =========================================
+       FLOATING ACTION BUTTON (FIXED FOR MOBILE)
+    ========================================= */
+    .add-terminal-button {
+        position: fixed;
+        bottom: 24px;
+        right: 22px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 2px solid var(--neon-green);
+        background: var(--neon-green);
+        color: var(--bg-black);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 100;
+        box-shadow: 0 4px 20px rgba(0, 204, 68, 0.45);
+        animation: fabPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s backwards, fabPulse 2.5s infinite 1s;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    
+    .add-terminal-button:hover {
+        transform: scale(1.08) rotate(90deg);
+        background: var(--dark-green);
+        color: var(--neon-green);
+        box-shadow: 0 0 28px rgba(0, 204, 68, 0.65);
+    }
+    
+    .add-terminal-button:active {
+        transform: scale(0.92) rotate(90deg);
+        background: var(--dark-green);
+        color: var(--neon-green);
+    }
+    
+    .add-terminal-button i {
+        font-size: 26px;
+        line-height: 1;
+    }
+    
+    /* =========================================
+       KEYFRAME ANIMATIONS
+    ========================================= */
+    @keyframes slideDownFade {
+        0% {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes cardSlideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(24px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes headerShine {
+        0%, 60% { left: -100%; }
+        100% { left: 200%; }
+    }
+    
+    @keyframes blinkDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    
+    @keyframes iconFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-4px); }
+    }
+    
+    @keyframes fabPopIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.3);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    @keyframes fabPulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 204, 68, 0.55); }
+        70% { box-shadow: 0 0 0 14px rgba(0, 204, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 204, 68, 0); }
+    }
+    
+    @keyframes rippleAnim {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+
+
+
+    
+.new-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, #e68405, #ffbb00);
+      border-radius: 999px;
+      overflow: hidden;
+      animation: badge-pop 2.4s ease-in-out infinite;
+    }
+
+    /* Sweeping shine effect */
+    .new-badge::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: badge-shine 2.4s ease-in-out infinite;
+    }
+
+    @keyframes badge-pop {
+      0%, 80%, 100% {
+        transform: scale(1);
+      }
+      33% {
+        transform: scale(1);
+      }
+      66% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes badge-shine {
+      0%, 65% {
+        left: -75%;
+      }
+      100% {
+        left: 130%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .new-badge,
+      .new-badge::after {
+        animation: none;
+      }
+    }
+
+
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <div class="header-text">
+        <div class="subtitle">After 10th</div>
+        <div class="title">Diploma In ECE</div>
+    </div>
+
+    <i class="fa-solid fa-tower-cell header-icon"></i>
+
+</div>
+
+    <a href="Home2.html" class="semester-btn">
+      <span class="btn-content">
+        <i class="fa-solid fa-globe"   style="color:  #00cc44 ;"></i>
+        <span>E-RESOURCE</span>
+    </span>
+    <i class="fa-solid fa-chevron-right btn-arrow"></i>  
+    </a>
+
+    <a href="TERMINAL-DIV1.html" class="semester-btn">
+      <span class="btn-content">
+        <i class="fa-brands fa-facebook-messenger" style="color:  #00cc44 ;"></i>
+        <span>TERMINAL</span>
+    </span>
+    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+    </a>
+
+    <a href="midterm-home.html" class="semester-btn">
+      <span class="btn-content">
+        <i class="fa-regular fa-clipboard" style="color: #00cc44"></i>
+        <span>MID-TERM WINTER 2026</span>
+    </span>
+    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+    </a>
+
+    <a href="assignment.html" class="semester-btn">
+      
+      <span class="btn-content">
+        <i class="fa-solid fa-book-open btn-icon"></i>
+        <span> ASSINGMENT <span class="new-badge" aria-label="New">New</span></span>
+    </span>
+    <i class="fa-solid fa-chevron-right btn-arrow"></i>
+      </a>
+
+   
+</div>
+
+<div
+        class="add-terminal-button"
+        id="addTerminalButton"
+      
+        >
+      
+   
+
+    <i class="fa-solid fa-plus"></i>
+    </div>
+
+    <script>
+      // Keep exact original redirect function
+      const addTerminalButton = document.getElementById("addTerminalButton");
+      addTerminalButton.addEventListener("click", function() {
+          window.location.href = 'Upload.html';
+          return;
+      });
+      
+      // Mobile touch ripple effect on buttons
+      document.querySelectorAll('.semester-btn').forEach(button => {
+          button.addEventListener('pointerdown', function(e) {
+              const rect = this.getBoundingClientRect();
+              const ripple = document.createElement('span');
+              const diameter = Math.max(rect.width, rect.height);
+              const radius = diameter / 2;
+      
+              ripple.style.width = ripple.style.height = `${diameter}px`;
+              ripple.style.left = `${e.clientX - rect.left - radius}px`;
+              ripple.style.top = `${e.clientY - rect.top - radius}px`;
+              ripple.classList.add('ripple');
+      
+              const existingRipple = this.querySelector('.ripple');
+              if (existingRipple) {
+                  existingRipple.remove();
+              }
+      
+              this.appendChild(ripple);
+          });
+      });
+      </script>
+
+</body>
+</html>
