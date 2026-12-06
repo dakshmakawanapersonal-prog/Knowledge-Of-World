@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diploma In ECE</title>
+  <!-- Load Font Awesome icons and your existing stylesheet -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link rel="stylesheet" href="css.css" />
+</head>
+<body>
+  <!-- React mounts the entire app inside this single div -->
+  <div id="root"></div>
+
+  <!-- Load React 17 and ReactDOM 17 from CDN -->
+  <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <!-- Babel compiles JSX (<div className="...">) into plain JS inside the browser -->
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    // Pull useState from the global React object so we can track which view is open
+    const { useState } = React;
+
+    // Reusable floating '+' button shown on every screen
+    function UploadButton({ onOpenUpload }) {
+      return (
+        <div
+          className="add-terminal-button"
+          id="addTerminalButton"
+          title="Upload"
+          // Clicking '+' from any screen switches activePage to "upload"
+          onClick={onOpenUpload}
+        >
+          <i className="fa-solid fa-plus"></i>
+        </div>
+      );
+    }
+
+    // Home screen converted from Home.html
+    function HomePage({ onSelectPage }) {
+      return (
+        <>
+        <div className="container">
+          <div className="header">
+
+<div className="header-text">
+    <div className="subtitle">GPA</div>
+    <div className="title">Welcome ! ⠀ ⠀ ⠀ ⠀</div>
+</div>
+
+<div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+          {/* Each link prevents default page jump and tells App which page key to open */}
+          <a
+            href="#eresource"
+            className="semester-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectPage("eresource");
+            }}
+          >
+            <span className="btn-content">
+              <i className="fa-solid fa-globe" ></i>
+              <span>E-RESOURCE</span>
+            </span>
+            <i className="fa-solid fa-chevron-right btn-arrow"></i>
+          </a>
+
+          <a
+            href="#terminal"
+            className="semester-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectPage("terminal");
+            }}
+          >
+            <span className="btn-content">
+              <i
+                className="fa-brands fa-facebook-messenger"
+                
+              ></i>
+              <span>TERMINAL</span>
+            </span>
+            <i className="fa-solid fa-chevron-right btn-arrow"></i>
+          </a>
+
+          <a
+            href="#midterm"
+            className="semester-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectPage("midterm");
+            }}
+          >
+            <span className="btn-content">
+              <i className="fa-regular fa-clipboard" ></i>
+              <span>MID-TERM WINTER 2026</span>
+            </span>
+            <i className="fa-solid fa-chevron-right btn-arrow"></i>
+          </a>
+
+          <a
+            href="#assingment"
+            className="semester-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectPage("assingment");
+            }}
+          >
+            <span className="btn-content">
+              <i className="fa-solid fa-book-open btn-icon"></i>
+              <span>
+                {" "}
+                ASSINGMENT <span className="new-badge" aria-label="New">New</span>
+              </span>
+            </span>
+            <i className="fa-solid fa-chevron-right btn-arrow"></i>
+          </a>
+        </div>
+   </>   );
+    }
+
+    // Placeholder view for subpages and "E-op" (upload identifier)
+    function SubPageView({ title, onBack }) {
+      return (
+        <div className="container">
+          <div className="header">
+            <div className="header-text">
+              <div className="subtitle">Diploma In ECE</div>
+              {/* Displays the active page title, such as "E-op" when upload is clicked */}
+              <div className="title">{title}</div>
+            </div>
+          </div>
+
+          {/* Clicking Back to Home sets activePage back to "home" */}
+          <button type="button" className="semester-btn" onClick={onBack}>
+            <span className="btn-content">
+              <span>Back to Home</span>
+            </span>
+          </button>
+        </div>
+      );
+    }
+
+    // Top-level component that holds state and decides which page component to return
+    function App() {
+      // "home" is the starting view when the app loads
+      const [activePage, setActivePage] = useState("home");
+
+      // Helper function that switches to the upload screen ("E-op")
+      const openUpload = () => setActivePage("upload");
+
+      // Returns the matching component for whichever button key was clicked
+      function getPageForButton(pageKey) {
+        const goHome = () => setActivePage("home");
+
+
+   //   Replace every className=" with className=".
+
+   // Replace every style="color: ...;" with style={{ color: "..." }}.
+
+  // Make sure the case "..." string matches the exact key passed to onSelectPage("...").
+
+
+
+      
+      
+      
+      
+      
+      
+        switch (pageKey) {
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          case "eresource":
+          return( <> 
+          
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">After 10th</div>
+      <div className="title">Diploma In ECE ⠀ ⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+<a
+    href="semester1.html"
+    className="semester-btn"
+   
+>Semester 1</a>
+
+  <a
+    href="#sem2"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("sem2");
+    }}
+>Semester 2</a>
+
+  <a
+    href="#fee"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("fee");
+    }}
+>Semester 3</a>
+
+  <a
+    href="#fee"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("fee");
+    }}
+>Semester 4</a>
+
+  <a
+    href="#fee"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("fee");
+    }}
+>Semester 5</a>
+
+  <a
+    href="#fee"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("fee");
+    }}
+>Semester 6</a>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+          
+ </>);
+          
+          
+ 
+ 
+ 
+ 
+ 
+ 
+ case "terminal":
+          return( <> 
+          
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">International Hub</div>
+      <div className="title">TERMINAL ⠀ ⠀ ⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+  <a href="TERMINAL-DIV1.1.html" className="semester-btn">GLOBAL</a>
+
+  <a href="TERMINAL-DIV1.2.html" className="semester-btn">EC - DIPLOMA</a>
+
+ 
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          
+          </>);
+
+
+
+
+
+          case "midterm":
+             return( <> 
+ 
+             
+
+
+
+
+
+             <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">sem - 1</div>
+      <div className="title">MID-TERM WINTER 2026 ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+<a
+    href="#m2026imp"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("m2026imp");
+    }}
+>IMP</a>
+
+<a
+    href="#m2026anskey"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("m2026anskey");
+    }}
+>PAPER - STYLE</a>
+
+<a
+    href="#m2026paperstyle"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("m2026paperstyle");
+    }}
+>ANSWER KEY</a>
+
+  
+</div>
+
+
+
+
+          
+          
+ </>);
+         
+ 
+ 
+ 
+ 
+ case "assingment":
+ return( <> 
+          
+
+
+
+
+
+
+
+
+
+
+ <div className="container">
+
+<div className="header">
+    <div className="header-text">
+        <div className="subtitle">TERM NO 261</div>
+        <div className="title">Assignment</div>
+    </div>
+
+    <div className="icon-wrapper">
+        <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+    </div>
+</div>
+
+<a href="https://drive.google.com/file/d/1Y5oUHMCItLBgSi5JJZTQrcCOXopQCuWd/view?usp=sharing" className="semester-btn">
+    <span className="btn-content">
+        <i className="fa-solid fa-book-open btn-icon"></i>
+        <span>ENGLISH LAB MANUAL ANSWER KEY</span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+<a href="https://drive.google.com/drive/folders/1ivV4wl1XCN37QCM6McI1zZKvruMx5vwt?usp=drive_link" className="semester-btn">
+    <span className="btn-content">
+        <i className="fa-solid fa-folder-open btn-icon"></i>
+        <span>FICT</span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+<a
+    href="#phycics"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("phycics");
+    }}
+>
+    <span className="btn-content">
+        <i className="fa-solid fa-atom btn-icon"></i>
+        <span>PHYSICS</span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+<a
+    href="#fee"
+    className="semester-btn"
+    onClick={(e) => {
+        e.preventDefault();
+        setActivePage("fee");
+    }}
+>
+    <span className="btn-content">
+        <i className="fa-solid fa-microchip"  ></i>
+        <span>FEE <span className="new-badge" aria-label="New">New</span></span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+</div>
+
+
+
+
+
+
+
+          
+          
+          </>);
+          
+
+
+
+
+          case "fee":
+ return( <> 
+
+
+
+
+
+ <div className="container">
+
+<div className="header">
+    <div className="header-text">
+        <div className="subtitle">TERM NO 261</div>
+        <div className="title">FEE ASSIGNMENT ⠀</div>
+    </div>
+
+    <div className="icon-wrapper">
+        <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+    </div>
+</div>
+
+<a href="https://drive.google.com/file/d/102P9S68GdZbD-n8wFk61BcGhEre1uL7g/view?usp=sharing" className="semester-btn">
+    <span className="btn-content">
+        <i className="fa-solid fa-book-open btn-icon"></i>
+        <span>ENGLISH <span className="new-badge" aria-label="New">New</span></span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+<a href="https://drive.google.com/file/d/1AFKsykPCtOExtwGPZofpfuzUmZD5Qr58/view?usp=sharing" className="semester-btn">
+    <span className="btn-content">
+        <i className="fa-solid fa-book-open btn-icon"></i>
+        <span>GUJARATI <span className="new-badge" aria-label="New">New</span></span>
+    </span>
+    <i className="fa-solid fa-chevron-right btn-arrow"></i>
+</a>
+
+
+
+
+</div>
+
+
+
+
+
+ </>);
+
+
+
+
+
+
+ case "phycics":
+ return( <> 
+
+
+
+
+
+ <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">WRITE UP</div>
+      <div className="title">PHYSICS ⠀ ⠀ ⠀ ⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+<a href="Error.html" className="semester-btn">ALL PRACTIClE</a>
+
+</div>
+
+
+
+
+ </>);
+
+
+
+
+ case "m2026imp":
+ return( <> 
+
+
+ <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">MID-TERM WINTER 2026 </div>
+      <div className="title">IMP ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+  <a href="https://drive.google.com/drive/folders/1OTablxpgfXqzzB2oHHmlxqrMxHxSq3wd?usp=sharing" className="semester-btn">ENGLISH</a>
+
+  <a href="https://drive.google.com/drive/folders/1fdzIqXPNRFcdTJ3sk-AMn67U0OeBqB0-?usp=sharing" className="semester-btn">FEE</a>
+
+  <a href="https://drive.google.com/drive/folders/1YFIqGIFo2o4fO4Y_yS_OHOgF1kvX_CYp?usp=sharing" className="semester-btn">FOE</a>
+
+  <a href="https://drive.google.com/drive/folders/1Pk-LDNoEuYVJ7Q1v8NH3g1NM_YoO5a4V?usp=sharing" className="semester-btn">MATHS</a>
+
+  <a href="https://drive.google.com/drive/folders/1NuDFk3fwLLBy3O9XmmjMTI2tuwT6d28y?usp=sharing" className="semester-btn">PHYSICS</a>
+
+</div>
+
+
+ </>);
+
+
+
+
+ case "m2026paperstyle":
+ return( <> 
+
+
+
+
+
+ <div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">MID-TERM WINTER 2026</div>
+      <div className="title">ANSWER KEY ⠀ ⠀ ⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+  <a href="https://drive.google.com/file/d/1e5x2RoVMmc_eagOc3QgvyjDKXk9OEK_n/view?usp=drive_link" className="semester-btn">ENGLISH</a>
+
+  <a href="https://drive.google.com/file/d/15a24UOcqPJl7QbnQPPnxceDTwR1r3avS/view?usp=drive_link" className="semester-btn">FEE</a>
+
+  <a href="https://drive.google.com/file/d/1FuYFUmp7lw2HCDtX7dSTbpDTVNAX8pX7/view?usp=drive_link" className="semester-btn">FOE</a>
+
+  <a href="https://drive.google.com/file/d/1kROSWt_POPh8EaqPGMMdxrrg6lrHgt2w/view?usp=drive_link" className="semester-btn">MATHS</a>
+
+  <a href="https://drive.google.com/file/d/1383gCUGMLmZ_xB5qLK61-54sezXfgOLs/view?usp=drive_link" className="semester-btn">PHYSICS</a>
+
+</div>
+
+
+
+
+
+ </>);
+
+
+
+ case "m2026anskey":
+ return( <> 
+
+
+
+
+
+ 
+<div className="container">
+
+<div className="header">
+
+  <div className="header-text">
+      <div className="subtitle">MID-TERM WINTER 2026</div>
+      <div className="title">PAPER - STYLE ⠀ ⠀ ⠀</div>
+  </div>
+
+  <div className="icon-wrapper">
+    <i className="fa-solid fa-tower-cell header-icon"
+       style={{ color: "#fff6db" }}></i>
+</div>
+
+</div>
+
+  <a href="https://drive.google.com/drive/folders/1zwjoZEZp5U_HdxFQZj8l8kNwD2FbvBcL?usp=sharing" className="semester-btn">ENGLISH</a>
+
+  <a href="https://drive.google.com/drive/folders/17-_-DI_BynZ7Z6pGy4qA5YxtVF7_zCrd?usp=sharing" className="semester-btn">FEE</a>
+
+  <a href="https://drive.google.com/drive/folders/16Nb2I7kBdLmRQ413_RSfcNkb9o0Elzsv?usp=sharing" className="semester-btn">FOE</a>
+
+  <a href="https://drive.google.com/drive/folders/1Gn0qN_2mQqPNYQNc331ic8LI7W4evxZR?usp=sharing" className="semester-btn">MATHS</a>
+
+  <a href="https://drive.google.com/drive/folders/1sXTcJXetEv1X4V7K9DHlBLNJ9pnmBzO6?usp=sharing" className="semester-btn">PHYSICS</a>
+
+</div>
+
+
+
+
+
+
+ </>);
+
+
+ case "sem1":
+ return( <> 
+
+
+
+
+
+
+
+
+
+ <div class="container">
+
+
+
+<div class="header">
+
+<div>
+<div class="subtitle">Diploma In ECE</div>
+<div class="title">Semester - 1</div>
+<div class="subtitle">2026-2027</div>
+</div>
+
+<i class="fa-solid fa-tower-cell"></i>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Lecture : Theory : Practical</h2>
+<p class="sub">Teaching schedule of week (all subjects)</p>
+
+<div class="info">
+<span class="label">Lecture :</span>
+<span class="value">13</span>
+</div>
+
+<div class="info">
+<span class="label">Theory :</span>
+<span class="value">2</span>
+</div>
+
+<div class="info">
+<span class="label">Practical :</span>
+<span class="value">14</span>
+</div>
+
+<div class="info">
+<span class="label">Credits (Practical/2 + Theory + Lecture) :</span>
+<span class="value">21</span>
+</div>
+
+</div>
+
+
+
+<div class="section">
+
+<h2>Total Marking</h2>
+<p class="sub">All Subjects</p>
+
+<div class="partition">
+
+<div class="box">
+
+<h3>Theory</h3>
+
+<div class="info">
+<span class="label">End-Semester Exam(ESE) :</span>
+<span class="value">350</span>
+</div>
+
+<div class="info">
+<span class="label">Progressive Assignment(PA) :</span>
+<span class="value">150</span>
+</div>
+
+</div>
+
+<div class="box">
+
+<h3>Practical</h3>
+
+<div class="info">
+<span class="label">End-Semester Exam(ESE) :</span>
+<span class="value">150</span>
+</div>
+
+<div class="info">
+<span class="label">Progressive Assignment(PA) :</span>
+<span class="value">150</span>
+</div>
+
+</div>
+
+</div>
+
+<div class="total">
+<span class="label">Total Marks (of this subjects) :</span>
+<span class="value">800</span>
+</div>
+
+</div>
+
+<div class="section">
+
+    <h2>TOTAL SUBJECTS : 7 (Listed Below)</h2>
+
+</div>
+
+
+
+<div class="buttons">
+
+<a href="subject1.html">Communication Skills in English</a>
+
+<a href="Subject2.html">Fundamentals of Electrical Engineering (FEE)</a>
+
+<a href="Subject3.html">Fundamentals of Electronics (FOE)</a>
+
+<a href="Subject4.html">Fundamentals of Information and Communication Technology</a>
+
+<a href="Subject5.html">Mathematics-I</a>
+
+<a href="Subject6.html">Modern Physics</a>
+
+<a href="Subject7.html">Sports and Yoga</a>
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+
+
+ </>);
+
+
+ 
+ case "sem1":
+ return( <> 
+
+
+ </>);
+
+
+            case "upload":
+            // "E-op" marks the upload view as requested
+            return <SubPageView title="E-op" onBack={goHome} />;
+          case "home":
+          default:
+            return <HomePage onSelectPage={(key) => setActivePage(key)} />;
+        }
+      }
+
+      // Render the active page plus the global UploadButton on every view
+      return (
+        <>
+          {getPageForButton(activePage)}
+          <UploadButton onOpenUpload={() => (window.location.href = 'Upload.html')} />
+        </>
+      );
+    }
+
+    // Mount App into <div id="root">
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+
+  <!-- Load external js.js after #root and React are set up -->
+  <script src="js.js" defer></script>
+</body>
+</html>
