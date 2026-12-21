@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diploma In ECE</title>
+  <meta name="description" content="Diploma in ECE study hub: notes, mid-term papers, assignments and GTU preparation for Semester 1." />
+  <meta name="theme-color" content="#151412" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>"
+  />
+  <link rel="stylesheet" href="css.css" />
+  <script src="js.js" defer></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@17/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef, useMemo } = React;
+
+    // ---------- English -> Gujarati script transliteration (same pronunciation) ----------
+    const TRANSLIT_STORAGE_KEY = "ece_guj_translit";
+    const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA", "CODE", "PRE", "I"]);
+    const ORIG_TEXT_MAP = new WeakMap();
+    const ORIG_ATTR_MAP = new WeakMap();
+    const ORIG_TITLE = document.title;
+
+    const WORD_DICT = {
+      "diploma": "ડિપ્લોમા",
+      "in": "ઇન",
+      "ece": "ઈસીઈ",
+      "ec": "ઈસી",
+      "gtu": "જીટીયુ",
+      "ict": "આઈસીટી",
+      "fict": "એફઆઈસીટી",
+      "fee": "એફઈઈ",
+      "foe": "એફઓઈ",
+      "ese": "ઈએસઈ",
+      "pa": "પીએ",
+      "imp": "આઈએમપી",
+      "pdf": "પીડીએફ",
+      "pyq": "પીવાયક્યુ",
+      "pyqs": "પીવાયક્યુઝ",
+      "welcome": "વેલકમ",
+      "back": "બેક",
+      "notes": "નોટ્સ",
+      "mid": "મિડ",
+      "term": "ટર્મ",
+      "winter": "વિન્ટર",
+      "papers": "પેપર્સ",
+      "paper": "પેપર",
+      "and": "એન્ડ",
+      "for": "ફોર",
+      "semester": "સેમેસ્ટર",
+      "semesters": "સેમેસ્ટર્સ",
+      "sem": "સેમ",
+      "subject": "સબ્જેક્ટ",
+      "subjects": "સબ્જેક્ટ્સ",
+      "exam": "એક્ઝામ",
+      "next": "નેક્સ્ટ",
+      "all": "ઓલ",
+      "sections": "સેક્શન્સ",
+      "preparation": "પ્રિપરેશન",
+      "tracks": "ટ્રેક્સ",
+      "practice": "પ્રેક્ટિસ",
+      "three": "થ્રી",
+      "years": "યર્સ",
+      "year": "યર",
+      "1st": "1સ્ટ",
+      "2nd": "2ન્ડ",
+      "3rd": "3ર્ડ",
+      "credits": "ક્રેડિટ્સ",
+      "marks": "માર્ક્સ",
+      "total": "ટોટલ",
+      "active": "એક્ટિવ",
+      "new": "ન્યુ",
+      "home": "હોમ",
+      "upload": "અપલોડ",
+      "like": "લાઈક",
+      "site": "સાઈટ",
+      "found": "ફાઉન્ડ",
+      "this": "ધિસ",
+      "useful": "યુઝફુલ",
+      "tap": "ટેપ",
+      "the": "ધ",
+      "heart": "હાર્ટ",
+      "corner": "કોર્નર",
+      "resource": "રિસોર્સ",
+      "resources": "રિસોર્સિસ",
+      "assignment": "એસાઈનમેન્ટ",
+      "assignments": "એસાઈનમેન્ટ્સ",
+      "terminal": "ટર્મિનલ",
+      "global": "ગ્લોબલ",
+      "hub": "હબ",
+      "hubs": "હબ્સ",
+      "international": "ઈન્ટરનેશનલ",
+      "division": "ડિવિઝન",
+      "electronics": "ઈલેક્ટ્રોનિક્સ",
+      "communication": "કોમ્યુનિકેશન",
+      "skills": "સ્કિલ્સ",
+      "english": "ઈંગ્લિશ",
+      "gujarati": "ગુજરાતી",
+      "electrical": "ઈલેક્ટ્રિકલ",
+      "engineering": "એન્જિનિયરિંગ",
+      "information": "ઈન્ફર્મેશન",
+      "technology": "ટેક્નોલોજી",
+      "mathematics": "મેથેમેટિક્સ",
+      "maths": "મેથ્સ",
+      "modern": "મોડર્ન",
+      "physics": "ફિઝિક્સ",
+      "sports": "સ્પોર્ટ્સ",
+      "yoga": "યોગા",
+      "syllabus": "સિલેબસ",
+      "official": "ઓફિશિયલ",
+      "curriculum": "કરીક્યુલમ",
+      "lab": "લેબ",
+      "manual": "મેન્યુઅલ",
+      "manuals": "મેન્યુઅલ્સ",
+      "practical": "પ્રેક્ટિકલ",
+      "practicals": "પ્રેક્ટિકલ્સ",
+      "workbook": "વર્કબુક",
+      "status": "સ્ટેટસ",
+      "copy": "કોપી",
+      "alternate": "ઓલ્ટરનેટ",
+      "drive": "ડ્રાઈવ",
+      "link": "લિંક",
+      "old": "ઓલ્ડ",
+      "question": "ક્વેશ્ચન",
+      "questions": "ક્વેશ્ચન્સ",
+      "coming": "કમિંગ",
+      "soon": "સૂન",
+      "work": "વર્ક",
+      "progress": "પ્રોગ્રેસ",
+      "code": "કોડ",
+      "previous": "પ્રીવિયસ",
+      "browse": "બ્રાઉઝ",
+      "upcoming": "અપકમિંગ",
+      "important": "ઈમ્પોર્ટન્ટ",
+      "style": "સ્ટાઈલ",
+      "pattern": "પેટર્ન",
+      "answer": "આન્સર",
+      "key": "કી",
+      "keys": "કીઝ",
+      "solutions": "સોલ્યુશન્સ",
+      "reference": "રેફરન્સ",
+      "structure": "સ્ટ્રક્ચર",
+      "marking": "માર્કિંગ",
+      "layout": "લેઆઉટ",
+      "files": "ફાઈલ્સ",
+      "available": "અવેલેબલ",
+      "download": "ડાઉનલોડ",
+      "sheets": "શીટ્સ",
+      "write": "રાઈટ",
+      "ups": "અપ્સ",
+      "open": "ઓપન",
+      "page": "પેજ",
+      "lecture": "લેક્ચર",
+      "theory": "થીયરી",
+      "teaching": "ટીચિંગ",
+      "schedule": "શેડ્યૂલ",
+      "week": "વીક",
+      "end": "એન્ડ",
+      "progressive": "પ્રોગ્રેસિવ",
+      "archives": "આર્કાઈવ્સ",
+      "select": "સિલેક્ટ",
+      "view": "વ્યુ",
+      "last": "લાસ્ટ",
+      "after": "આફ્ટર",
+      "10th": "10થ",
+      "jan": "જાન",
+      "you": "યુ",
+      "already": "ઓલરેડી",
+      "liked": "લાઈક્ડ",
+      "here": "હિયર",
+      "will": "વિલ",
+      "appear": "એપિયર",
+      "folders": "ફોલ્ડર્સ",
+      "folder": "ફોલ્ડર",
+      "document": "ડોક્યુમેન્ટ",
+      "notice": "નોટિસ",
+      "ok": "ઓકે",
+      "search": "સર્ચ",
+      "clear": "ક્લિયર",
+      "close": "ક્લોઝ",
+      "results": "રિઝલ્ટ્સ",
+      "no": "નો",
+      "matches": "મેચીસ",
+      "found": "ફાઉન્ડ",
+      "try": "ટ્રાય",
+      "keywords": "કીવર્ડ્સ",
+      "verify": "વેરિફાય",
+      "check": "ચેક",
+      "reset": "રીસેટ",
+      "score": "સ્કોર",
+      "correct": "કરેક્ટ",
+      "wrong": "રોંગ",
+      "true": "ટ્રુ",
+      "false": "ફોલ્સ",
+      "blank": "બ્લેન્ક",
+      "one": "વન",
+      "word": "વર્ડ",
+      "timer": "ટાઈમર",
+      "days": "ડેઝ",
+      "hours": "અવર્સ",
+      "minutes": "મિનિટ્સ",
+      "timetable": "ટાઈમટેબલ",
+      "started": "સ્ટાર્ટેડ"
+    };
+
+    const DIGRAPH_MAP = [
+      ["tch", "ચ્છ"], ["sch", "શ્"], ["sh", "શ"], ["ch", "ચ"], ["th", "થ"],
+      ["ph", "ફ"], ["wh", "વ"], ["ck", "ક"], ["ng", "ંગ"], ["ee", "ઈ"],
+      ["oo", "ઉ"], ["ai", "ઐ"], ["ay", "એ"], ["ea", "ઈ"], ["oa", "ઓ"],
+      ["ou", "આઉ"], ["ow", "ઓ"], ["oi", "ઓઈ"], ["oy", "ઓય"], ["au", "ઓ"]
+    ];
+
+    const CHAR_MAP = {
+      a: "અ", b: "બ", c: "ક", d: "દ", e: "એ", f: "ફ", g: "ગ", h: "હ",
+      i: "ઇ", j: "જ", k: "ક", l: "લ", m: "મ", n: "ન", o: "ઓ", p: "પ",
+      q: "ક", r: "ર", s: "સ", t: "ત", u: "ઉ", v: "વ", w: "વ", x: "ક્સ",
+      y: "ય", z: "ઝ"
+    };
+
+    function phoneticWordToGujarati(word) {
+      const s = word.toLowerCase();
+      let out = "";
+      let i = 0;
+
+      while (i < s.length) {
+        let matched = false;
+        for (const [pat, guj] of DIGRAPH_MAP) {
+          if (s.startsWith(pat, i)) {
+            out += guj;
+            i += pat.length;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+
+        const ch = s[i];
+        out += CHAR_MAP[ch] || ch;
+        i += 1;
+      }
+      return out;
+    }
+
+    function transliterateText(text) {
+      if (!text || !/[A-Za-z]/.test(text)) return text;
+      return text.replace(/[A-Za-z][A-Za-z0-9'-]*/g, (token) => {
+        const key = token.toLowerCase();
+        if (WORD_DICT[key]) return WORD_DICT[key];
+        return phoneticWordToGujarati(token);
+      });
+    }
+
+    let isApplyingTranslit = false;
+
+    function applyTransliterationToDOM(enabled) {
+      if (isApplyingTranslit) return;
+      isApplyingTranslit = true;
+
+      try {
+        document.documentElement.lang = enabled ? "gu" : "en";
+        document.title = enabled ? transliterateText(ORIG_TITLE) : ORIG_TITLE;
+
+        const toggleEl = document.getElementById("gujTranslitToggle");
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || SKIP_TAGS.has(parent.tagName)) continue;
+          if (toggleEl && toggleEl.contains(parent)) continue;
+
+          const raw = node.nodeValue;
+          if (!raw || !raw.trim()) continue;
+
+          const cachedOrig = ORIG_TEXT_MAP.get(node);
+          const currentTranslit = cachedOrig ? transliterateText(cachedOrig) : null;
+
+          if (!cachedOrig || (raw !== cachedOrig && raw !== currentTranslit)) {
+            ORIG_TEXT_MAP.set(node, raw);
+          }
+
+          const orig = ORIG_TEXT_MAP.get(node);
+          const nextValue = enabled ? transliterateText(orig) : orig;
+          if (node.nodeValue !== nextValue) {
+            node.nodeValue = nextValue;
+          }
+        }
+
+        const attrNames = ["title", "aria-label", "placeholder"];
+        const elements = document.querySelectorAll("[title], [aria-label], [placeholder]");
+        elements.forEach((el) => {
+          if (toggleEl && (el === toggleEl || toggleEl.contains(el))) return;
+          let saved = ORIG_ATTR_MAP.get(el);
+          if (!saved) {
+            saved = {};
+            attrNames.forEach((attr) => {
+              if (el.hasAttribute(attr)) saved[attr] = el.getAttribute(attr);
+            });
+            ORIG_ATTR_MAP.set(el, saved);
+          }
+          attrNames.forEach((attr) => {
+            if (Object.prototype.hasOwnProperty.call(saved, attr)) {
+              const nextAttr = enabled ? transliterateText(saved[attr]) : saved[attr];
+              if (el.getAttribute(attr) !== nextAttr) {
+                el.setAttribute(attr, nextAttr);
+              }
+            }
+          });
+        });
+      } finally {
+        isApplyingTranslit = false;
+      }
+    }
+
+    // ---------- Shared data (drives pages, PYQ Practice bank, and search) ----------
+    const SUBJECT_RESOURCES = {
+      subject1: {
+        name: "Communication Skills in English",
+        code: "DI01000031",
+        aliases: ["eng", "english", "comm", "speaking", "grammar", "31"],
+        resources: [
+          { label: "GTU Syllabus", meta: "Official GTU curriculum PDF", href: "https://drive.google.com/file/d/179LKs1HO9v01d_ci9iB5YRHrZwvMn0Jq/view?usp=sharing" },
+          { label: "Lab Manual", meta: "Practical workbook status", href: "Soon.html" },
+          { label: "GTU Syllabus (Copy)", meta: "Alternate drive link", href: "https://drive.google.com/file/d/179LKs1HO9v01d_ci9iB5YRHrZwvMn0Jq/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Previous GTU exam papers", href: "https://drive.google.com/file/d/12b9qmFiVQuLL3WixSh124o4WU6QM6yv8/view?usp=sharing" }
+        ]
+      },
+      subject2: {
+        name: "Fundamentals of Electrical Engineering (FEE)",
+        code: "DI01000101",
+        aliases: ["fee", "electrical", "ac", "dc", "transformer", "101"],
+        resources: [
+          { label: "Lab Manual", meta: "FEE practical manual", href: "https://drive.google.com/file/d/1ykzqNW4wO-3dp43FNiR6Ht9qJWDvCfrj/view?usp=sharing" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/1oLeRg41QVejGL63qfBkBGtNFv9NnFxmM/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Previous GTU exam papers", href: "https://drive.google.com/file/d/1gsoTnwaxhlPg-3-PhnqTD1RRhfyc_Rtl/view?usp=sharing" }
+        ]
+      },
+      subject3: {
+        name: "Fundamentals of Electronics (FOE)",
+        code: "DI01000051",
+        aliases: ["foe", "electronics", "diode", "transistor", "bjt", "51"],
+        resources: [
+          { label: "Lab Manual", meta: "FOE practical manual", href: "https://drive.google.com/file/d/1yRN1fVjF-VLMyfll9bEgFVizjA4uHNHk/view?usp=sharing" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/18gu_XV9FQxrDiwnRfCDCSfUq9-RGc-v_/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Previous GTU exam papers", href: "https://drive.google.com/file/d/1KA-hMHpSia1AYEjcuU0_Oi2rXZB-FgNm/view?usp=sharing" }
+        ]
+      },
+      subject4: {
+        name: "Fundamentals of Information and Communication Technology",
+        code: "DI01000091",
+        aliases: ["ict", "fict", "computer", "it", "91"],
+        resources: [
+          { label: "Lab Manual", meta: "Coming soon", href: "Soon.html" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/1c6DHZ9A9bKWx2Z3VtZZEc7fAbrUkOkFp/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Work in progress", href: "WorkInProgress.html" }
+        ]
+      },
+      subject5: {
+        name: "Mathematics-I",
+        code: "DI01000021",
+        aliases: ["math", "maths", "mathematics", "calculus", "matrix", "21"],
+        resources: [
+          { label: "Lab Manual", meta: "Coming soon", href: "Soon.html" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/1HLjFTETnwWi9PqiO_XA46-ttdyWUSdOU/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Previous GTU exam papers", href: "https://drive.google.com/file/d/1XZugCiFSs5-SSlS5NkfchLTHQMOenLJA/view?usp=sharing" }
+        ]
+      },
+      subject6: {
+        name: "Modern Physics",
+        code: "DI01000061",
+        aliases: ["phy", "physics", "optics", "laser", "quantum", "61"],
+        resources: [
+          { label: "Lab Manual", meta: "Coming soon", href: "Soon.html" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/1p92evqyNIuewp8IUuXZVGI-jmhFUAvVy/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Previous GTU exam papers", href: "https://drive.google.com/file/d/1izQ772Qn6WFblAAeyE76r8qhnC5rcxFl/view?usp=sharing" }
+        ]
+      },
+      subject7: {
+        name: "Sports and Yoga",
+        code: "DI01000041",
+        aliases: ["sports", "yoga", "pt", "fitness", "41"],
+        resources: [
+          { label: "Lab Manual", meta: "Coming soon", href: "Soon.html" },
+          { label: "GTU Syllabus", meta: "Official GTU syllabus", href: "https://drive.google.com/file/d/1rvFG0yrRKIbJlTdh7CUkP7G3oq-yG5Em/view?usp=sharing" },
+          { label: "Old Question Papers", meta: "Work in progress", href: "WorkInProgress.html" }
+        ]
+      }
+    };
+
+    const GTU_PYQ_ARCHIVE = {
+      Y1: {
+        season: "2025",
+        yearNumber: "1st",
+        pageKey: "gtu-pyq-y1",
+        links: {
+          FEE: "https://drive.google.com/drive/folders/1pdau1L-YA3iBd1EP5W5qRvgApQZs4xXE",
+          FOE: "https://drive.google.com/drive/folders/13dLZonZg3YlwZe7utsnr5GKc7SwpxDjf",
+          PHYSICS: "https://drive.google.com/drive/folders/1uZiozcxBOd7U1PNSxCTTgcgqwLFvJ9y_",
+          ENGLISH: "https://drive.google.com/drive/folders/1EybwufyI7m16KLOPaTME96KJc3qXb5XD",
+          MATHS: "https://drive.google.com/drive/folders/1-XupXLVsjBKsuwyqd_-B8aNkxlkAfMq2"
+        }
+      },
+      Y2: {
+        season: "2024",
+        yearNumber: "2nd",
+        pageKey: "gtu-pyq-y2",
+        links: {
+          FEE: "https://drive.google.com/drive/folders/1rTijOoGxTRIju3-a7q_5gOM3ml225yht",
+          FOE: "https://drive.google.com/drive/folders/1RoWzmEEjCm3ATYyQJLDVv-ZDyDcOCm7d",
+          PHYSICS: "https://drive.google.com/drive/folders/1yexarzYJ0wRx2GRUy3qPdp1aNLxVIkTT",
+          ENGLISH: "https://drive.google.com/drive/folders/1oXCpslbLEkxMBYimAKglI9d0tMdZJ4iC",
+          MATHS: "https://drive.google.com/drive/folders/1ReEZ3jBpqL0z5gmUk9jxNKCo17q2PPAr"
+        }
+      },
+      Y3: {
+        season: "2023",
+        yearNumber: "3rd",
+        pageKey: "gtu-pyq-y3",
+        links: {
+          FEE: "https://www.gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/4311101.pdf",
+          FOE: "https://www.gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/4311102.pdf",
+          PHYSICS: "https://www.gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/4300005.pdf",
+          ENGLISH: "https://www.gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/4300002.pdf",
+          MATHS: "https://www.gtu.ac.in/api/v1/question-papers/archive/file/W2023/DI/4300001.pdf"
+        }
+      }
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    const EXAM_TIMETABLE = [
+      { code: "DI01000021", name: "Mathematics-I", date: "07 Jan 2027", time: "10:30 AM TO 01:00 PM", isNext: true },
+      { code: "DI01000031", name: "Communication Skills in English", date: "11 Jan 2027", time: "10:30 AM TO 01:00 PM" },
+      { code: "DI01000061", name: "Modern Physics", date: "18 Jan 2027", time: "10:30 AM TO 01:00 PM" },
+      { code: "DI01000051", name: "Fundamentals of Electronics", date: "20 Jan 2027", time: "10:30 AM TO 01:00 PM" },
+      { code: "DI01000101", name: "Fundamentals of Electrical Engineering", date: "29 Jan 2027", time: "10:30 AM TO 01:00 PM" }
+    ];
+
+    /* ---------- Exam countdown ----------
+       Each paper gets a real IST timestamp, so the timer always counts
+       down to the next paper instead of only ever to the first one. */
+    const MONTH_INDEX = {
+      Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5,
+      Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11
+    };
+
+    function examTimestamp(dateStr, timeStr) {
+      const parts = dateStr.trim().split(/\s+/);
+      const clock = /(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(timeStr || "");
+      let hours = clock ? parseInt(clock[1], 10) % 12 : 0;
+      if (clock && /pm/i.test(clock[3])) hours += 12;
+      const minutes = clock ? parseInt(clock[2], 10) : 0;
+      // GTU papers run on IST (UTC+05:30); India has no daylight saving.
+      return Date.UTC(Number(parts[2]), MONTH_INDEX[parts[1]], Number(parts[0]), hours, minutes) - 5.5 * 60 * 60 * 1000;
+    }
+
+    const EXAM_SCHEDULE = EXAM_TIMETABLE.map((paper, index) => {
+      const window = paper.time.split(/\s+TO\s+/i);
+      const startTime = window[0];
+      const endTime = window[1] || window[0];
+      return {
+        code: paper.code,
+        name: paper.name,
+        date: paper.date,
+        index: index,
+        startTime: startTime,
+        endTime: endTime,
+        startsAt: examTimestamp(paper.date, startTime),
+        endsAt: examTimestamp(paper.date, endTime)
+      };
+    });
+
+    const EXAM_RUN_LABEL =
+      EXAM_SCHEDULE[0].date + " - " + EXAM_SCHEDULE[EXAM_SCHEDULE.length - 1].date;
+
+    const pad2 = (value) => String(value).padStart(2, "0");
+
+    function useExamCountdown() {
+      const [now, setNow] = useState(() => Date.now());
+
+      useEffect(() => {
+        const id = setInterval(() => setNow(Date.now()), 15000);
+        return () => clearInterval(id);
+      }, []);
+
+      return useMemo(() => {
+        const paper = EXAM_SCHEDULE.find((item) => item.endsAt > now) || null;
+        if (!paper) {
+          return { paper: null, days: 0, hours: 0, minutes: 0, urgency: "done", inProgress: false };
+        }
+        const inProgress = paper.startsAt <= now;
+        const diff = Math.max(0, paper.startsAt - now);
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const minutes = Math.floor((diff / 60000) % 60);
+        const urgency = days <= 2 ? "final" : days <= 7 ? "week" : "calm";
+        return { paper: paper, days: days, hours: hours, minutes: minutes, urgency: urgency, inProgress: inProgress };
+      }, [now]);
+    }
+
+    function ExamCountdown({ onOpenTimetable }) {
+      const { paper, days, hours, minutes, urgency, inProgress } = useExamCountdown();
+
+      if (!paper) {
+        return (
+          <div className="exam-timer-card" data-urgency="done">
+            <div className="exam-timer-main">
+              <div className="exam-timer-head">
+                <span className="exam-timer-eyebrow">
+                  <i className="fa-solid fa-circle-check"></i>
+                  <span>Sem 1 exams finished</span>
+                </span>
+              </div>
+              <div className="exam-timer-paper">All five papers are done</div>
+              <div className="exam-timer-meta">GTU Winter 2026-27 · {EXAM_RUN_LABEL}</div>
+            </div>
+          </div>
+        );
+      }
+
+      const chip = inProgress
+        ? "On now"
+        : urgency === "final"
+        ? days === 0
+          ? "Today"
+          : days + (days === 1 ? " day left" : " days left")
+        : urgency === "week"
+        ? "Final week"
+        : "";
+
+      return (
+        <div
+          className="exam-timer-card"
+          data-urgency={urgency}
+          role="timer"
+          aria-label={
+            (inProgress
+              ? paper.name + " is on now."
+              : "Next paper " + paper.name + " on " + paper.date + " at " + paper.startTime + ".") +
+            " " + days + " days, " + hours + " hours and " + minutes + " minutes to go."
+          }
+        >
+          <div className="exam-timer-main">
+            <div className="exam-timer-head">
+              <span className="exam-timer-eyebrow">
+                <i className="fa-solid fa-clock"></i>
+                <span>{inProgress ? "Paper on now" : "Next paper"}</span>
+              </span>
+              {chip ? <span className="exam-timer-chip">{chip}</span> : null}
+            </div>
+            <div className="exam-timer-paper">{paper.name}</div>
+            <div className="exam-timer-when">
+              <span>{paper.date}</span>
+              <span className="exam-timer-sep" aria-hidden="true"></span>
+              <span>{paper.startTime} - {paper.endTime}</span>
+            </div>
+            <div className="exam-timer-meta">
+              Paper {paper.index + 1} of {EXAM_SCHEDULE.length} · GTU Winter 2026-27
+            </div>
+          </div>
+
+          <div className="exam-timer-side">
+            <div className="exam-timer-grid">
+              <div className="exam-timer-unit">
+                <span className="exam-timer-val">{pad2(days)}</span>
+                <span className="exam-timer-lbl">Days</span>
+              </div>
+              <div className="exam-timer-unit">
+                <span className="exam-timer-val">{pad2(hours)}</span>
+                <span className="exam-timer-lbl">Hours</span>
+              </div>
+              <div className="exam-timer-unit">
+                <span className="exam-timer-val">{pad2(minutes)}</span>
+                <span className="exam-timer-lbl">Min</span>
+              </div>
+            </div>
+            {onOpenTimetable ? (
+              <button type="button" className="exam-timer-link" onClick={onOpenTimetable}>
+                <span>Full timetable</span>
+                <i className="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            ) : null}
+          </div>
+        </div>
+      );
+    }
+
+    /* Slim countdown bar. Sits at the top of every React page that does not
+       already show the full card, and stays put while the page scrolls. */
+    function ExamStrip({ onOpen }) {
+      const { paper, days, hours, minutes, urgency, inProgress } = useExamCountdown();
+      if (!paper) return null;
+
+      const spoken = inProgress
+        ? paper.name + " is on now."
+        : "Next paper " + paper.name + " on " + paper.date + ", " + days + " days to go.";
+
+      return (
+        <button
+          type="button"
+          className="exam-strip"
+          data-urgency={urgency}
+          onClick={onOpen}
+          aria-label={spoken + " Open the GTU exam page."}
+        >
+          <span className="exam-strip-icon" aria-hidden="true">
+            <i className="fa-solid fa-clock"></i>
+          </span>
+          <span className="exam-strip-text">
+            <span className="exam-strip-label">
+              {inProgress ? "On now" : "Next paper"}
+              <span className="exam-strip-date"> · {paper.date}</span>
+              <span className="exam-strip-time"> · {paper.startTime}</span>
+            </span>
+            <span className="exam-strip-name">{paper.name}</span>
+          </span>
+          <span className="exam-strip-count" aria-hidden="true">
+            <span className="exam-strip-num">{pad2(days)}<em>d</em></span>
+            <span className="exam-strip-num exam-strip-num--sm">{pad2(hours)}<em>h</em></span>
+            <span className="exam-strip-num exam-strip-num--sm">{pad2(minutes)}<em>m</em></span>
+          </span>
+          <i className="fa-solid fa-chevron-right exam-strip-arrow" aria-hidden="true"></i>
+        </button>
+      );
+    }
+
+    function ExamTimetableSection() {
+      return (
+        <div className="section">
+          <h2>Exam Timetable (Sem 1)</h2>
+          <p className="sub">GTU Winter 2026-27 • 10:30 AM TO 01:00 PM</p>
+          <div className="exam-table-list">
+            {EXAM_TIMETABLE.map((item) => (
+              <div
+                key={item.code}
+                className={"exam-table-row" + (item.isNext ? " is-next" : "")}
+              >
+                <div className="exam-row-main">
+                  <span className="exam-row-name">
+                    {item.name}
+                    {item.isNext ? <span className="new-badge">1st</span> : null}
+                  </span>
+                  <span className="exam-row-code">{item.code}</span>
+                </div>
+                <div className="exam-row-when">
+                  <span className="exam-row-date">{item.date}</span>
+                  <span className="exam-row-time">{item.time}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // Question bank sourced from your GTU PYQ archive subjects & years
+    const PYQ_PRACTICE_BANK = [
+      {
+        id: "fee-mcq-1",
+        subject: "FEE",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "mcq",
+        question: "In an AC circuit, power factor is defined as the cosine of the angle between:",
+        options: ["Voltage and current", "Resistance and reactance", "Active and apparent power", "Frequency and phase"],
+        answer: "Voltage and current",
+        explanation: "Power factor cos(phi) is the cosine of the phase angle between voltage and current."
+      },
+      {
+        id: "fee-tf-1",
+        subject: "FEE",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "tf",
+        question: "Kirchhoff's Current Law (KCL) is based on conservation of charge.",
+        options: ["True", "False"],
+        answer: "True",
+        explanation: "Algebraic sum of currents entering a node equals zero by conservation of charge."
+      },
+      {
+        id: "fee-blank-1",
+        subject: "FEE",
+        year: "2023",
+        sourceRef: "Y3",
+        type: "blank",
+        question: "SI unit of electrical resistance is ______.",
+        accept: ["ohm", "omega", "ohms"],
+        answer: "Ohm",
+        explanation: "Resistance is measured in Ohms."
+      },
+      {
+        id: "fee-one-1",
+        subject: "FEE",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "oneword",
+        question: "One word: Device that steps up or steps down AC voltage via mutual induction.",
+        accept: ["transformer"],
+        answer: "Transformer",
+        explanation: "A transformer transfers AC electrical energy between coils via mutual induction."
+      },
+      {
+        id: "foe-mcq-1",
+        subject: "FOE",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "mcq",
+        question: "A PN junction diode conducts heavily when it is:",
+        options: ["Forward biased", "Reverse biased", "Unbiased", "Open circuited"],
+        answer: "Forward biased",
+        explanation: "Forward bias narrows the depletion region and allows majority carrier flow."
+      },
+      {
+        id: "foe-tf-1",
+        subject: "FOE",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "tf",
+        question: "In an NPN transistor, current flows primarily due to minority carriers.",
+        options: ["True", "False"],
+        answer: "False",
+        explanation: "BJT conduction is dominated by majority carriers injected from emitter to collector."
+      },
+      {
+        id: "foe-blank-1",
+        subject: "FOE",
+        year: "2023",
+        sourceRef: "Y3",
+        type: "blank",
+        question: "A half-wave rectifier uses ______ diode(s).",
+        accept: ["1", "one"],
+        answer: "1",
+        explanation: "A half-wave rectifier requires a single diode."
+      },
+      {
+        id: "foe-one-1",
+        subject: "FOE",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "oneword",
+        question: "One word: Logic gate whose output is HIGH only when all inputs are HIGH.",
+        accept: ["and", "and gate"],
+        answer: "AND",
+        explanation: "An AND gate outputs 1 only when every input is 1."
+      },
+      {
+        id: "phy-mcq-1",
+        subject: "PHYSICS",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "mcq",
+        question: "Laser light is primarily characterized by:",
+        options: ["Coherence", "Wide divergence", "Low intensity", "Broad spectrum"],
+        answer: "Coherence",
+        explanation: "Laser beams are monochromatic, directional, and coherent."
+      },
+      {
+        id: "phy-tf-1",
+        subject: "PHYSICS",
+        year: "2023",
+        sourceRef: "Y3",
+        type: "tf",
+        question: "Optical fibers guide light using total internal reflection.",
+        options: ["True", "False"],
+        answer: "True",
+        explanation: "Core refractive index higher than cladding enables total internal reflection."
+      },
+      {
+        id: "phy-blank-1",
+        subject: "PHYSICS",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "blank",
+        question: "Photon energy E is equal to h multiplied by ______.",
+        accept: ["frequency", "f", "nu"],
+        answer: "frequency",
+        explanation: "E = h * f (or h * nu)."
+      },
+      {
+        id: "phy-one-1",
+        subject: "PHYSICS",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "oneword",
+        question: "One word: Phenomenon of bending of light around obstacles or slits.",
+        accept: ["diffraction"],
+        answer: "Diffraction",
+        explanation: "Diffraction is the spreading/bending of waves around apertures or edges."
+      },
+      {
+        id: "eng-mcq-1",
+        subject: "ENGLISH",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "mcq",
+        question: "Which element completes the communication loop by returning to the sender?",
+        options: ["Feedback", "Noise", "Channel", "Medium"],
+        answer: "Feedback",
+        explanation: "Feedback shows how the receiver decoded the message."
+      },
+      {
+        id: "eng-tf-1",
+        subject: "ENGLISH",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "tf",
+        question: "Active listening requires interrupting the speaker to confirm points.",
+        options: ["True", "False"],
+        answer: "False",
+        explanation: "Active listening involves attention, paraphrasing, and non-verbal cues without interrupting."
+      },
+      {
+        id: "eng-blank-1",
+        subject: "ENGLISH",
+        year: "2023",
+        sourceRef: "Y3",
+        type: "blank",
+        question: "A concise summary at the start of a technical report is an ______.",
+        accept: ["abstract", "summary"],
+        answer: "abstract",
+        explanation: "An abstract summarizes purpose, method, and key findings."
+      },
+      {
+        id: "eng-one-1",
+        subject: "ENGLISH",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "oneword",
+        question: "One word: Barrier that distorts a signal during transmission.",
+        accept: ["noise"],
+        answer: "Noise",
+        explanation: "Noise is unwanted interference in a communication channel."
+      },
+      {
+        id: "math-mcq-1",
+        subject: "MATHS",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "mcq",
+        question: "Derivative of sin(x) with respect to x is:",
+        options: ["cos(x)", "-cos(x)", "sin(x)", "-sin(x)"],
+        answer: "cos(x)",
+        explanation: "d/dx [sin(x)] = cos(x)."
+      },
+      {
+        id: "math-tf-1",
+        subject: "MATHS",
+        year: "2024",
+        sourceRef: "Y2",
+        type: "tf",
+        question: "Determinant of a singular matrix is always zero.",
+        options: ["True", "False"],
+        answer: "True",
+        explanation: "A square matrix is singular iff its determinant equals 0."
+      },
+      {
+        id: "math-blank-1",
+        subject: "MATHS",
+        year: "2023",
+        sourceRef: "Y3",
+        type: "blank",
+        question: "Integral of 1/x dx is ln|x| + ______.",
+        accept: ["c", "constant"],
+        answer: "C",
+        explanation: "Indefinite integrals include the arbitrary constant C."
+      },
+      {
+        id: "math-one-1",
+        subject: "MATHS",
+        year: "2025",
+        sourceRef: "Y1",
+        type: "oneword",
+        question: "One word: Matrix whose transpose equals itself.",
+        accept: ["symmetric"],
+        answer: "Symmetric",
+        explanation: "A symmetric matrix satisfies A^T = A."
+      }
+    ];
+
+    function normalizeAnswer(val) {
+      return String(val || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function evaluateQuestion(q, userResponse) {
+      if (userResponse === undefined || userResponse === null || String(userResponse).trim() === "") {
+        return null;
+      }
+      if (q.type === "mcq" || q.type === "tf") {
+        return normalizeAnswer(userResponse) === normalizeAnswer(q.answer);
+      }
+      const norm = normalizeAnswer(userResponse);
+      const allowed = (q.accept || [q.answer]).map(normalizeAnswer);
+      return allowed.includes(norm);
+    }
+
+    function PracticeSectionPage({ onOpenPyqArchive }) {
+      const [subjectFilter, setSubjectFilter] = useState("ALL");
+      const [yearFilter, setYearFilter] = useState("ALL");
+      const [typeFilter, setTypeFilter] = useState("ALL");
+      const [responses, setResponses] = useState({});
+      const [checkedMap, setCheckedMap] = useState({});
+
+      const filteredQuestions = useMemo(() => {
+        return PYQ_PRACTICE_BANK.filter((q) => {
+          if (subjectFilter !== "ALL" && q.subject !== subjectFilter) return false;
+          if (yearFilter !== "ALL" && q.year !== yearFilter) return false;
+          if (typeFilter !== "ALL" && q.type !== typeFilter) return false;
+          return true;
+        });
+      }, [subjectFilter, yearFilter, typeFilter]);
+
+      const stats = useMemo(() => {
+        let checked = 0;
+        let correct = 0;
+        filteredQuestions.forEach((q) => {
+          if (checkedMap[q.id]) {
+            checked += 1;
+            if (evaluateQuestion(q, responses[q.id]) === true) correct += 1;
+          }
+        });
+        return { total: filteredQuestions.length, checked, correct };
+      }, [filteredQuestions, checkedMap, responses]);
+
+      function handleSelectOption(q, opt) {
+        setResponses((prev) => ({ ...prev, [q.id]: opt }));
+        setCheckedMap((prev) => ({ ...prev, [q.id]: true }));
+      }
+
+      function handleTextChange(qId, value) {
+        setResponses((prev) => ({ ...prev, [qId]: value }));
+      }
+
+      function handleVerifySingle(qId) {
+        setCheckedMap((prev) => ({ ...prev, [qId]: true }));
+      }
+
+      function handleVerifyAllVisible() {
+        const next = { ...checkedMap };
+        filteredQuestions.forEach((q) => {
+          if (responses[q.id] !== undefined && String(responses[q.id]).trim() !== "") {
+            next[q.id] = true;
+          }
+        });
+        setCheckedMap(next);
+      }
+
+      function handleResetVisible() {
+        const visibleIds = new Set(filteredQuestions.map((q) => q.id));
+        setResponses((prev) => {
+          const copy = { ...prev };
+          visibleIds.forEach((id) => delete copy[id]);
+          return copy;
+        });
+        setCheckedMap((prev) => {
+          const copy = { ...prev };
+          visibleIds.forEach((id) => delete copy[id]);
+          return copy;
+        });
+      }
+
+      const typeLabels = {
+        mcq: "MCQ",
+        tf: "True / False",
+        blank: "Fill Blank",
+        oneword: "One Word"
+      };
+
+      return (
+        <div className="container home">
+          <SectionHero
+            subtitle="GTU PYQ Bank"
+            title="Practice"
+            description="Auto-verified MCQs, True/False, blanks and one-word questions from fetched GTU PYQs."
+            stats={[
+              { value: String(stats.total), label: "Questions" },
+              { value: `${stats.correct}/${stats.checked}`, label: "Score" },
+              { value: "W23-W25", label: "PYQ Source" }
+            ]}
+          />
+
+          <div className="practice-toolbar">
+            <div className="practice-pills" role="group" aria-label="Filter by subject">
+              {["ALL", "FEE", "FOE", "PHYSICS", "ENGLISH", "MATHS"].map((subj) => (
+                <button
+                  key={subj}
+                  type="button"
+                  className={"practice-pill" + (subjectFilter === subj ? " is-active" : "")}
+                  onClick={() => setSubjectFilter(subj)}
+                >
+                  {subj === "ALL" ? "All subjects" : subj}
+                </button>
+              ))}
+            </div>
+
+            <div className="practice-pills" role="group" aria-label="Filter by year">
+              {["ALL", "2025", "2024", "2023"].map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  className={"practice-pill" + (yearFilter === yr ? " is-active" : "")}
+                  onClick={() => setYearFilter(yr)}
+                >
+                  {yr === "ALL" ? "All years" : `Winter ${yr}`}
+                </button>
+              ))}
+            </div>
+
+            <div className="practice-pills" role="group" aria-label="Filter by objective type">
+              {[
+                ["ALL", "All types"],
+                ["mcq", "MCQ"],
+                ["tf", "True / False"],
+                ["blank", "Fill Blank"],
+                ["oneword", "One Word"]
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={"practice-pill" + (typeFilter === key ? " is-active" : "")}
+                  onClick={() => setTypeFilter(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="practice-summary-bar">
+            <span className="practice-score">
+              Checked: {stats.checked}/{stats.total} • Correct: {stats.correct}
+            </span>
+            <div className="practice-actions">
+              <button type="button" className="practice-btn practice-btn--primary" onClick={handleVerifyAllVisible}>
+                <i className="fa-solid fa-check-double"></i>
+                <span>Verify all</span>
+              </button>
+              <button type="button" className="practice-btn" onClick={handleResetVisible}>
+                <i className="fa-solid fa-rotate-left"></i>
+                <span>Reset</span>
+              </button>
+              <button type="button" className="practice-btn" onClick={onOpenPyqArchive}>
+                <i className="fa-solid fa-folder-open"></i>
+                <span>PYQ archives</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="practice-list">
+            {filteredQuestions.length === 0 ? (
+              <div className="q-card">No questions match this filter combination.</div>
+            ) : (
+              filteredQuestions.map((q, idx) => {
+                const userVal = responses[q.id] ?? "";
+                const isChecked = !!checkedMap[q.id];
+                const ver = isChecked ? evaluateQuestion(q, userVal) : null;
+                const yrMeta = GTU_PYQ_ARCHIVE[q.sourceRef];
+                const rawUrl = yrMeta?.links?.[q.subject] || "#gtu-pyq";
+                const sourceHref = rawUrl.includes("drive.google.com") ? `${rawUrl}?usp=sharing` : rawUrl;
+
+                return (
+                  <article
+                    key={q.id}
+                    className={
+                      "q-card" +
+                      (ver === true ? " is-correct" : ver === false ? " is-wrong" : "")
+                    }
+                  >
+                    <div className="q-meta-row">
+                      <span className="q-chip">Q{idx + 1}</span>
+                      <span className="q-chip">{q.subject}</span>
+                      <span className="q-chip">Winter {q.year}</span>
+                      <span className="q-chip">{typeLabels[q.type]}</span>
+                    </div>
+
+                    <div className="q-prompt">{q.question}</div>
+
+                    {(q.type === "mcq" || q.type === "tf") ? (
+                      <div className={"q-options" + (q.type === "mcq" ? " q-options--mcq" : "")}>
+                        {q.options.map((opt) => (
+                          <button
+                            key={opt}
+                            type="button"
+                            className={"q-option-btn" + (userVal === opt ? " is-selected" : "")}
+                            onClick={() => handleSelectOption(q, opt)}
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="q-input-row">
+                        <input
+                          type="text"
+                          className="q-text-input"
+                          value={userVal}
+                          placeholder={q.type === "oneword" ? "Type one-word answer..." : "Type missing word/value..."}
+                          onChange={(e) => handleTextChange(q.id, e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                              e.preventDefault();
+                              handleVerifySingle(q.id);
+                            }
+                          }}
+                        />
+                        <button
+                          type="button"
+                          className="practice-btn practice-btn--primary"
+                          onClick={() => handleVerifySingle(q.id)}
+                        >
+                          Verify
+                        </button>
+                      </div>
+                    )}
+
+                    {isChecked ? (
+                      <div className={"q-feedback " + (ver === true ? "is-correct" : "is-wrong")}>
+                        {ver === true ? (
+                          <strong>Correct. </strong>
+                        ) : (
+                          <strong>Check answer (Expected: {q.answer}). </strong>
+                        )}
+                        <span>{q.explanation}</span>
+                      </div>
+                    ) : null}
+
+                    <a
+                      className="q-source-link"
+                      href={sourceHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                      <span>Source: GTU Winter {q.year} {q.subject} PYQ</span>
+                    </a>
+                  </article>
+                );
+              })
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const SEARCH_ALIAS_MAP = {
+      pyqs: ["pyq", "old paper", "question paper", "papers", "gtu"],
+      pyq: ["pyqs", "old paper", "question paper", "papers"],
+      phy: ["physics", "modern physics"],
+      elec: ["fee", "electrical"],
+      tronics: ["foe", "electronics"],
+      eng: ["english", "communication"],
+      math: ["maths", "mathematics"],
+      ans: ["answer key", "solutions"],
+      imp: ["important", "midterm", "mid-term"],
+      w25: ["2025", "winter 2025", "1st year"],
+      w24: ["2024", "winter 2024", "2nd year"],
+      w23: ["2023", "winter 2023", "3rd year"],
+      assign: ["assignment", "lab manual", "write up"]
+    };
+
+    function buildSearchIndex() {
+      const items = [
+        { id: "sec-home", group: "Sections", title: "Home", meta: "Overview, next exam and all sections", icon: "fa-house", pageKey: "home", aliases: ["main", "dashboard"] },
+        { id: "sec-gtu-p", group: "Sections", title: "GTU Preparation", meta: "PYQs, notes and practice for GTU exams", icon: "fa-book-open", pageKey: "gtu-p", tag: "Exam", aliases: ["gtu exam", "jan 2027", "preparation"] },
+        { id: "sec-gtu-pyq", group: "Sections", title: "GTU PYQs", meta: "Winter 2025, 2024 and 2023 archives", icon: "fa-folder-open", pageKey: "gtu-pyq", aliases: ["previous year", "old papers", "archives"] },
+        { id: "sec-gtu-practice", group: "Sections", title: "GTU Practice", meta: "Auto-verified MCQs, True/False, blanks & one-word PYQ drill", icon: "fa-microchip", pageKey: "gtu-practice", tag: "New", aliases: ["practice", "quiz", "mcq", "one word", "objective"] },
+        { id: "sec-eresource", group: "Sections", title: "E-Resource", meta: "Semesters 1-6, subjects and credits", icon: "fa-globe", pageKey: "eresource", aliases: ["syllabus", "semesters"] },
+        { id: "sec-sem1", group: "Sections", title: "Semester 1", meta: "7 subjects • 21 credits • 800 marks", icon: "fa-1", pageKey: "sem1", tag: "Active", aliases: ["sem 1", "marking", "credits"] },
+        { id: "sec-midterm", group: "Sections", title: "Mid-Term Winter 2026", meta: "IMP papers, paper style, answer keys", icon: "fa-clipboard", pageKey: "midterm", aliases: ["mid term", "midterm", "winter 2026"] },
+        { id: "sec-assign", group: "Sections", title: "Assignment", meta: "Lab manual, FICT and physics write-ups", icon: "fa-pencil", pageKey: "assingment", aliases: ["assignments", "lab", "homework"] },
+        { id: "sec-fee-assign", group: "Sections", title: "FEE Assignment", meta: "English and Gujarati assignment sheets", icon: "fa-microchip", pageKey: "fee", aliases: ["electrical assignment", "gujarati fee"] },
+        { id: "sec-terminal", group: "Sections", title: "Terminal", meta: "Global and EC-Diploma resource hubs", icon: "fa-tower-cell", pageKey: "terminal", aliases: ["hubs", "global", "ec diploma"] }
+      ];
+
+      Object.entries(SUBJECT_RESOURCES).forEach(([pageKey, subj]) => {
+        items.push({
+          id: "subj-" + pageKey,
+          group: "Subjects",
+          title: subj.name,
+          meta: "Code: " + subj.code + " • Syllabus, lab manual & PYQs",
+          icon: "fa-book",
+          pageKey,
+          aliases: subj.aliases || []
+        });
+
+        subj.resources.forEach((res, idx) => {
+          const isExt = res.href.startsWith("https://");
+          items.push({
+            id: "res-" + pageKey + "-" + idx,
+            group: "Subject Files",
+            title: res.label + " — " + subj.name,
+            meta: res.meta + " (" + subj.code + ")",
+            icon: isExt ? "fa-file-lines" : "fa-clock",
+            href: res.href,
+            external: isExt,
+            tag: isExt ? "Drive" : "Soon",
+            aliases: [...(subj.aliases || []), res.label.toLowerCase(), subj.code.toLowerCase()]
+          });
+        });
+      });
+
+      const midtermSubjects = [
+        ["ENGLISH", "fa-book-open"],
+        ["FEE", "fa-microchip"],
+        ["FOE", "fa-bolt"],
+        ["MATHS", "fa-calculator"],
+        ["PHYSICS", "fa-atom"]
+      ];
+
+      [
+        { key: "m2026imp", label: "IMP", kind: "Important questions", pageKey: "m2026imp" },
+        { key: "m2026anskey", label: "PAPER - STYLE", kind: "Paper pattern", pageKey: "m2026anskey" },
+        { key: "m2026paperstyle", label: "ANSWER KEY", kind: "Solutions", pageKey: "m2026paperstyle" }
+      ].forEach((pack) => {
+        items.push({
+          id: "mid-" + pack.key,
+          group: "Mid-Term Winter 2026",
+          title: pack.label + " (Mid-Term)",
+          meta: pack.kind + " for all subjects",
+          icon: "fa-star",
+          pageKey: pack.pageKey,
+          aliases: ["midterm", "winter 2026", pack.kind.toLowerCase()]
+        });
+      });
+
+      const drivePacks = {
+        IMP: {
+          ENGLISH: "https://drive.google.com/drive/folders/1OTablxpgfXqzzB2oHHmlxqrMxHxSq3wd?usp=sharing",
+          FEE: "https://drive.google.com/drive/folders/1fdzIqXPNRFcdTJ3sk-AMn67U0OeBqB0-?usp=sharing",
+          FOE: "https://drive.google.com/drive/folders/1YFIqGIFo2o4fO4Y_yS_OHOgF1kvX_CYp?usp=sharing",
+          MATHS: "https://drive.google.com/drive/folders/1Pk-LDNoEuYVJ7Q1v8NH3g1NM_YoO5a4V?usp=sharing",
+          PHYSICS: "https://drive.google.com/drive/folders/1NuDFk3fwLLBy3O9XmmjMTI2tuwT6d28y?usp=sharing"
+        },
+        "PAPER - STYLE": {
+          ENGLISH: "https://drive.google.com/drive/folders/1zwjoZEZp5U_HdxFQZj8l8kNwD2FbvBcL?usp=sharing",
+          FEE: "https://drive.google.com/drive/folders/17-_-DI_BynZ7Z6pGy4qA5YxtVF7_zCrd?usp=sharing",
+          FOE: "https://drive.google.com/drive/folders/16Nb2I7kBdLmRQ413_RSfcNkb9o0Elzsv?usp=sharing",
+          MATHS: "https://drive.google.com/drive/folders/1Gn0qN_2mQqPNYQNc331ic8LI7W4evxZR?usp=sharing",
+          PHYSICS: "https://drive.google.com/drive/folders/1sXTcJXetEv1X4V7K9DHlBLNJ9pnmBzO6?usp=sharing"
+        },
+        "ANSWER KEY": {
+          ENGLISH: "https://drive.google.com/file/d/1e5x2RoVMmc_eagOc3QgvyjDKXk9OEK_n/view?usp=drive_link",
+          FEE: "https://drive.google.com/file/d/15a24UOcqPJl7QbnQPPnxceDTwR1r3avS/view?usp=drive_link",
+          FOE: "https://drive.google.com/file/d/1FuYFUmp7lw2HCDtX7dSTbpDTVNAX8pX7/view?usp=drive_link",
+          MATHS: "https://drive.google.com/file/d/1kROSWt_POPh8EaqPGMMdxrrg6lrHgt2w/view?usp=drive_link",
+          PHYSICS: "https://drive.google.com/file/d/1383gCUGMLmZ_xB5qLK61-54sezXfgOLs/view?usp=drive_link"
+        }
+      };
+
+      Object.entries(drivePacks).forEach(([packName, map]) => {
+        midtermSubjects.forEach(([subj, icon]) => {
+          items.push({
+            id: "mid-" + packName + "-" + subj,
+            group: "Mid-Term Winter 2026",
+            title: subj + " — " + packName,
+            meta: "Mid-Term Winter 2026 resource",
+            icon,
+            href: map[subj],
+            external: true,
+            tag: "Mid-Term",
+            aliases: ["midterm", "winter 2026", subj.toLowerCase(), packName.toLowerCase()]
+          });
+        });
+      });
+
+      Object.entries(GTU_PYQ_ARCHIVE).forEach(([yrKey, yr]) => {
+        items.push({
+          id: "pyq-yr-" + yrKey,
+          group: "GTU PYQs",
+          title: "Last " + yr.yearNumber + " Year PYQs (Winter " + yr.season + ")",
+          meta: "GTU question paper archive",
+          icon: "fa-folder-open",
+          pageKey: yr.pageKey,
+          tag: "W" + yr.season,
+          aliases: ["pyq", "gtu", yr.season, "winter " + yr.season, yr.yearNumber + " year"]
+        });
+
+        Object.entries(yr.links).forEach(([subj, url]) => {
+          const href = url.includes("drive.google.com") ? url + "?usp=sharing" : url;
+          items.push({
+            id: "pyq-" + yrKey + "-" + subj,
+            group: "GTU PYQs",
+            title: subj + " PYQ — Winter " + yr.season,
+            meta: "Last " + yr.yearNumber + " Year GTU paper",
+            icon: "fa-file-pdf",
+            href,
+            external: true,
+            tag: "W" + yr.season,
+            aliases: ["pyq", "gtu", "paper", yr.season, subj.toLowerCase()]
+          });
+        });
+      });
+
+      items.push(
+        { id: "assign-eng-key", group: "Assignments", title: "English Lab Manual Answer Key", meta: "Reference answer key PDF", icon: "fa-book-open", href: "https://drive.google.com/file/d/1Y5oUHMCItLBgSi5JJZTQrcCOXopQCuWd/view?usp=sharing", external: true, tag: "PDF", aliases: ["english", "lab", "answer key"] },
+        { id: "assign-fict", group: "Assignments", title: "FICT Assignment Folder", meta: "Fundamentals of ICT drive folder", icon: "fa-folder-open", href: "https://drive.google.com/drive/folders/1ivV4wl1XCN37QCM6McI1zZKvruMx5vwt?usp=drive_link", external: true, tag: "Drive", aliases: ["ict", "fict", "assignment"] },
+        { id: "assign-fee-en", group: "Assignments", title: "FEE Assignment (English)", meta: "Term No 261 sheet", icon: "fa-book-open", href: "https://drive.google.com/file/d/102P9S68GdZbD-n8wFk61BcGhEre1uL7g/view?usp=sharing", external: true, tag: "PDF", aliases: ["fee", "electrical", "assignment"] },
+        { id: "assign-fee-gu", group: "Assignments", title: "FEE Assignment (Gujarati)", meta: "Term No 261 sheet", icon: "fa-book-open", href: "https://drive.google.com/file/d/1AFKsykPCtOExtwGPZofpfuzUmZD5Qr58/view?usp=sharing", external: true, tag: "PDF", aliases: ["fee", "gujarati", "assignment"] }
+      );
+
+      return items;
+    }
+
+    const SEARCH_INDEX = buildSearchIndex();
+
+    function boundedEditDistance(a, b, maxDist) {
+      if (Math.abs(a.length - b.length) > maxDist) return maxDist + 1;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function scoreSearchItem(item, rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      if (!q) return 1;
+
+      const title = item.title.toLowerCase();
+      const meta = item.meta.toLowerCase();
+      const aliases = (item.aliases || []).join(" ").toLowerCase();
+      const hay = title + " " + meta + " " + aliases;
+
+      const tokens = q.split(/\s+/).filter(Boolean);
+      const hayWords = hay.split(/[^a-z0-9]+/).filter(Boolean);
+
+      let totalScore = 0;
+
+      for (const tok of tokens) {
+        const expanded = [tok, ...(SEARCH_ALIAS_MAP[tok] || [])];
+        let tokMatched = false;
+        let bestTokScore = 0;
+
+        for (const term of expanded) {
+          if (title.includes(term)) {
+            tokMatched = true;
+            bestTokScore = Math.max(bestTokScore, title.startsWith(term) ? 120 : 90);
+          } else if (aliases.includes(term)) {
+            tokMatched = true;
+            bestTokScore = Math.max(bestTokScore, 75);
+          } else if (meta.includes(term)) {
+            tokMatched = true;
+            bestTokScore = Math.max(bestTokScore, 55);
+          }
+        }
+
+        if (!tokMatched && tok.length >= 3) {
+          const maxDist = tok.length >= 6 ? 2 : 1;
+          for (const w of hayWords) {
+            if (Math.abs(w.length - tok.length) > maxDist) continue;
+            const dist = boundedEditDistance(tok, w, maxDist);
+            if (dist <= maxDist) {
+              tokMatched = true;
+              bestTokScore = Math.max(bestTokScore, 40 - dist * 10);
+              break;
+            }
+          }
+        }
+
+        if (!tokMatched) return 0;
+        totalScore += bestTokScore;
+      }
+
+      return totalScore;
+    }
+
+    function CommandPalette({ open, onClose, onNavigate }) {
+      const [query, setQuery] = useState("");
+      const [activeIdx, setActiveIdx] = useState(0);
+      const inputRef = useRef(null);
+
+      useEffect(() => {
+        if (!open) return;
+        setQuery("");
+        setActiveIdx(0);
+        const id = requestAnimationFrame(() => inputRef.current && inputRef.current.focus());
+        return () => cancelAnimationFrame(id);
+      }, [open]);
+
+      const results = useMemo(() => {
+        const q = query.trim();
+        if (!q) {
+          return SEARCH_INDEX.filter((it) => it.group === "Sections").slice(0, 8);
+        }
+        return SEARCH_INDEX
+          .map((item) => ({ item, score: scoreSearchItem(item, q) }))
+          .filter((entry) => entry.score > 0)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 12)
+          .map((entry) => entry.item);
+      }, [query]);
+
+      useEffect(() => {
+        setActiveIdx(0);
+      }, [results.length, query]);
+
+      if (!open) return null;
+
+      function pickItem(item) {
+        onClose();
+        if (item.pageKey) {
+          onNavigate(item.pageKey);
+        } else if (item.href) {
+          if (item.external) {
+            window.open(item.href, "_blank", "noopener,noreferrer");
+          } else {
+            window.location.href = item.href;
+          }
+        }
+      }
+
+      function handleKeyDown(e) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          onClose();
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setActiveIdx((prev) => (results.length ? (prev + 1) % results.length : 0));
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          setActiveIdx((prev) => (results.length ? (prev - 1 + results.length) % results.length : 0));
+        } else if (e.key === "Enter" && results[activeIdx]) {
+          e.preventDefault();
+          pickItem(results[activeIdx]);
+        }
+      }
+
+      return (
+        <div
+          className="cmd-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search resources"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) onClose();
+          }}
+        >
+          <div className="cmd-modal" onKeyDown={handleKeyDown}>
+            <div className="cmd-input-row">
+              <i className="fa-solid fa-magnifying-glass"></i>
+              <input
+                ref={inputRef}
+                type="text"
+                className="cmd-input"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search subjects, PYQs, syllabus, codes, typos (e.g. fee 2025, physic)..."
+              />
+              {query ? (
+                <button type="button" className="cmd-clear-btn" onClick={() => setQuery("")}>
+                  Clear
+                </button>
+              ) : null}
+              <button type="button" className="cmd-close-btn" onClick={onClose}>
+                Esc
+              </button>
+            </div>
+
+            <div className="cmd-results">
+              {results.length === 0 ? (
+                <div className="cmd-empty">
+                  No matches found. Try keywords like FEE, FOE, PYQ 2025, syllabus, or answer key.
+                </div>
+              ) : (
+                results.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={"cmd-item" + (idx === activeIdx ? " is-active" : "")}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={() => pickItem(item)}
+                  >
+                    <span className="cmd-item-icon">
+                      <i className={"fa-solid " + item.icon}></i>
+                    </span>
+                    <span className="cmd-item-body">
+                      <span className="cmd-item-title">{item.title}</span>
+                      <span className="cmd-item-meta">{item.group} • {item.meta}</span>
+                    </span>
+                    {item.tag ? <span className="cmd-item-tag">{item.tag}</span> : null}
+                  </button>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function SearchTriggerButton({ onOpen }) {
+      return (
+        <button
+          type="button"
+          id="cmdSearchTrigger"
+          className="search-open-btn"
+          aria-label="Search resources"
+          aria-keyshortcuts="Control+K"
+          title="Search all sections (Ctrl+K)"
+          onClick={onOpen}
+        >
+          <i className="fa-solid fa-magnifying-glass"></i>
+          <span className="search-label">Search</span>
+          <span className="search-kbd" aria-hidden="true">Ctrl K</span>
+        </button>
+      );
+    }
+
+    function TransliterateToggle({ enabled, onChange }) {
+      return (
+        <div
+          id="gujTranslitToggle"
+          className="lang-toggle"
+          role="group"
+          aria-label="Text script"
+        >
+          <i className="fa-solid fa-globe lang-icon" aria-hidden="true"></i>
+          <button
+            type="button"
+            className="lang-opt"
+            aria-pressed={enabled ? "false" : "true"}
+            title="Show text in English script"
+            onClick={() => onChange(false)}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            className="lang-opt"
+            aria-pressed={enabled ? "true" : "false"}
+            title="Show text in Gujarati script"
+            onClick={() => onChange(true)}
+          >
+            ગુજ
+          </button>
+        </div>
+      );
+    }
+
+    function BackButton({ onBack }) {
+      return (
+        <button
+          type="button"
+          className="back-btn"
+          onClick={onBack}
+          aria-label="Back to Home"
+        >
+          <i className="fa-solid fa-arrow-left"></i>
+          <span>Back</span>
+        </button>
+      );
+    }
+
+    function LikeCounterButton() {
+      const [likes, setLikes] = useState(0);
+      const [liked, setLiked] = useState(false);
+      const [loading, setLoading] = useState(false);
+
+      useEffect(() => {
+        if (!window.LikeService) return;
+        setLiked(window.LikeService.hasUserLiked());
+        window.LikeService.fetchLikeCount().then((count) => {
+          setLikes(count);
+        });
+      }, []);
+
+      async function handleLikeClick() {
+        if (liked || loading || !window.LikeService) return;
+        setLoading(true);
+        const result = await window.LikeService.submitLike();
+        setLikes(result.count);
+        setLiked(result.alreadyLiked);
+        setLoading(false);
+      }
+
+      return (
+        <button
+          type="button"
+          className={`like-counter-btn ${liked ? "liked" : ""}`}
+          onClick={handleLikeClick}
+          disabled={liked || loading}
+          title={liked ? "You already liked this site" : "Like this site"}
+        >
+          <i className={liked ? "fa-solid fa-heart" : "fa-regular fa-heart"}></i>
+          <span>{likes}</span>
+        </button>
+      );
+    }
+
+    function UploadButton({ onOpenUpload }) {
+      return (
+        <button
+          type="button"
+          className="add-terminal-button"
+          id="addTerminalButton"
+          title="Upload"
+          aria-label="Upload"
+          onClick={onOpenUpload}
+        >
+          <i className="fa-solid fa-plus"></i>
+        </button>
+      );
+    }
+
+    function SectionHero({ subtitle, title, description, stats }) {
+      return (
+        <section className="home-hero">
+          <div className="home-hero-top">
+            <span className="subtitle">{subtitle}</span>
+            <div className="icon-wrapper">
+              <i className="fa-solid fa-tower-cell header-icon"></i>
+            </div>
+          </div>
+
+          <h1 className="home-title">{title}</h1>
+          {description ? <p className="home-sub">{description}</p> : null}
+
+          {stats && stats.length > 0 ? (
+            <div className="home-stats">
+              {stats.map((st) => (
+                <div className="home-stat" key={st.label}>
+                  <span className="home-stat-value">{st.value}</span>
+                  <span className="home-stat-label">{st.label}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
+        </section>
+      );
+    }
+
+    function SectionCard({
+      icon = "fa-solid fa-arrow-up-right-from-square",
+      title,
+      meta,
+      badge,
+      flag,
+      highlight,
+      href = "#",
+      external = false,
+      onOpen,
+    }) {
+      return (
+        <a
+          href={href}
+          className={"home-card" + (highlight ? " home-card--flag" : "")}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
+          onClick={(e) => {
+            if (onOpen) {
+              e.preventDefault();
+              onOpen();
+            }
+          }}
+        >
+          <span className="home-card-icon">
+            <i className={icon}></i>
+          </span>
+          <span className="home-card-body">
+            <span className="home-card-title">
+              {title}
+              {badge ? <span className="hot-badge">{badge}</span> : null}
+            </span>
+            {meta ? <span className="home-card-meta">{meta}</span> : null}
+            {flag ? (
+              <span className="home-flag">
+                <i className="fa-solid fa-fire"></i>
+                {flag}
+              </span>
+            ) : null}
+          </span>
+          <i className="fa-solid fa-chevron-right home-card-arrow"></i>
+        </a>
+      );
+    }
+
+    const HOME_SECTIONS = [
+      {
+        key: "eresource",
+        icon: "fa-solid fa-globe",
+        title: "E-Resource",
+        meta: "Semesters 1-6, subjects and credits",
+      },
+      {
+        key: "midterm",
+        icon: "fa-regular fa-clipboard",
+        title: "Mid-Term Winter 2026",
+        meta: "IMP papers, paper style, answer keys",
+      },
+      {
+        key: "assingment",
+        icon: "fa-solid fa-pencil",
+        title: "Assignment",
+        meta: "Lab manual, FICT and physics write-ups",
+      },
+      {
+        key: "terminal",
+        icon: "fa-brands fa-facebook-messenger",
+        title: "Terminal",
+        meta: "Global and EC-Diploma resource hubs",
+      },
+    ];
+
+    function HomePage({ onSelectPage }) {
+      return (
+        <div className="container home">
+          <SectionHero
+            subtitle="Diploma in ECE"
+            title="Welcome back"
+            description="Notes, mid-term papers and GTU practice for Semester 1."
+            stats={[
+              { value: "7", label: "Subjects" },
+              { value: "6", label: "Semesters" },
+              { value: "Jan 2027", label: "GTU exam" },
+            ]}
+          />
+
+    
+
+          <h2 className="home-section-title">Next exam</h2>
+
+          <ExamCountdown onOpenTimetable={() => onSelectPage("gtu-p")} />
+
+<SectionCard
+  highlight
+  icon="fa-solid fa-book-open"
+  title="GTU Preparation"
+  meta="PYQs, notes and practice for all three years"
+  badge="New"
+  flag="Exam 07 Jan - 29 Jan 2027"
+  href="#gtu-p"
+  onOpen={() => onSelectPage("gtu-p")}
+/>
+
+
+          
+          <h2 className="home-section-title">All sections</h2>
+
+          <div className="home-grid">
+            {HOME_SECTIONS.map((item) => (
+              <SectionCard
+                key={item.key}
+                icon={item.icon}
+                title={item.title}
+                meta={item.meta}
+                href={"#" + item.key}
+                onOpen={() => onSelectPage(item.key)}
+              />
+            ))}
+          </div>
+
+          <div className="home-foot">Found this useful? Tap the heart in the corner.</div>
+        </div>
+      );
+    }
+
+    function SubjectResourcePage({ subjectKey }) {
+      const subject = SUBJECT_RESOURCES[subjectKey];
+      if (!subject) return null;
+
+      return (
+        <div className="container home">
+          <SectionHero
+            subtitle={`Code: ${subject.code}`}
+            title={subject.name}
+            description="Syllabus, lab manuals and previous question papers."
+          />
+
+          <h2 className="home-section-title">Resources : GTU</h2>
+
+          <div className="home-grid">
+            {subject.resources.map((resource, index) => {
+              const isExternal = resource.href.startsWith("https://");
+              return (
+                <SectionCard
+                  key={subjectKey + "-" + index}
+                  icon={isExternal ? "fa-solid fa-file-lines" : "fa-solid fa-clock"}
+                  title={resource.label}
+                  meta={resource.meta}
+                  href={resource.href}
+                  external={isExternal}
+                />
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
+
+    function App() {
+      const [activePage, setActivePage] = useState("home");
+      const [paletteOpen, setPaletteOpen] = useState(false);
+      const [gujaratiMode, setGujaratiMode] = useState(() => {
+        try {
+          return localStorage.getItem(TRANSLIT_STORAGE_KEY) === "1";
+        } catch (_) {
+          return false;
+        }
+      });
+
+      const modeRef = useRef(gujaratiMode);
+      modeRef.current = gujaratiMode;
+
+      const goHome = () => setActivePage("home");
+
+      const handleGujaratiChange = (next) => {
+        setGujaratiMode(next);
+        try {
+          localStorage.setItem(TRANSLIT_STORAGE_KEY, next ? "1" : "0");
+        } catch (_) {}
+      };
+
+      useEffect(() => {
+        function onGlobalKeyDown(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            setPaletteOpen((prev) => !prev);
+          } else if (e.key === "/" && !paletteOpen && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) {
+            e.preventDefault();
+            setPaletteOpen(true);
+          }
+        }
+        window.addEventListener("keydown", onGlobalKeyDown);
+        return () => window.removeEventListener("keydown", onGlobalKeyDown);
+      }, [paletteOpen]);
+
+      useEffect(() => {
+        const observer = new MutationObserver(() => {
+          if (modeRef.current && !isApplyingTranslit) {
+            requestAnimationFrame(() => applyTransliterationToDOM(true));
+          }
+        });
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true
+        });
+        return () => observer.disconnect();
+      }, []);
+
+      useEffect(() => {
+        const rafId = requestAnimationFrame(() => {
+          applyTransliterationToDOM(gujaratiMode);
+        });
+        return () => cancelAnimationFrame(rafId);
+      }, [gujaratiMode, activePage, paletteOpen]);
+
+      return (
+        <>
+          <div className="app-toolbar">
+            <SearchTriggerButton onOpen={() => setPaletteOpen(true)} />
+            <TransliterateToggle enabled={gujaratiMode} onChange={handleGujaratiChange} />
+          </div>
+
+          {activePage !== "home" && activePage !== "gtu-p" ? (
+            <ExamStrip onOpen={() => setActivePage("gtu-p")} />
+          ) : null}
+
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onNavigate={(key) => setActivePage(key)}
+          />
+
+          <div className="container home">
+            {activePage !== "home" && <BackButton onBack={goHome} />}
+          </div>
+
+          <div key={activePage} className="page-transition-reset">
+            {getPageForButton(activePage)}
+          </div>
+
+          <UploadButton onOpenUpload={() => (window.location.href = "Upload.html")} />
+          <LikeCounterButton />
+        </>
+      );
+
+      function getPageForButton(pageKey) {
+        switch (pageKey) {
+          case "subject1":
+          case "subject2":
+          case "subject3":
+          case "subject4":
+          case "subject5":
+          case "subject6":
+          case "subject7":
+            return <SubjectResourcePage subjectKey={pageKey} />;
+
+          case "eresource":
+            return (
+              <div className="container home">
+                <SectionHero
+                  subtitle="After 10th"
+                  title="Diploma In ECE"
+                  description="Browse semesters 1 to 6 for subjects, syllabus and papers."
+                />
+
+                <h2 className="home-section-title">Semesters</h2>
+
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-1" title="Semester 1" meta="7 subjects • 21 credits • 800 marks" badge="Active" href="#sem1" onOpen={() => setActivePage("sem1")} />
+                  <SectionCard icon="fa-solid fa-2" title="Semester 2" meta="Upcoming resources" href="#sem2" onOpen={() => setActivePage("sem2")} />
+                  <SectionCard icon="fa-solid fa-3" title="Semester 3" meta="Diploma ECE curriculum" href="#fee" onOpen={() => setActivePage("fee")} />
+                  <SectionCard icon="fa-solid fa-4" title="Semester 4" meta="Diploma ECE curriculum" href="#fee" onOpen={() => setActivePage("fee")} />
+                  <SectionCard icon="fa-solid fa-5" title="Semester 5" meta="Diploma ECE curriculum" href="#fee" onOpen={() => setActivePage("fee")} />
+                  <SectionCard icon="fa-solid fa-6" title="Semester 6" meta="Diploma ECE curriculum" href="#fee" onOpen={() => setActivePage("fee")} />
+                </div>
+              </div>
+            );
+
+          case "terminal":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="International Hub" title="TERMINAL" description="Global and EC-Diploma community resource hubs." />
+                <h2 className="home-section-title">Hubs</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-earth-americas" title="GLOBAL" meta="International resource terminal" href="TERMINAL-DIV1.1.html" />
+                  <SectionCard icon="fa-solid fa-microchip" title="EC - DIPLOMA" meta="Electronics & Communication division terminal" href="TERMINAL-DIV1.2.html" />
+                </div>
+              </div>
+            );
+
+          case "midterm":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Sem - 1" title="MID-TERM WINTER 2026" description="Important questions, paper patterns and answer keys." />
+                <h2 className="home-section-title">Mid-term sections</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-star" title="IMP" meta="Important questions for all subjects" href="#m2026imp" onOpen={() => setActivePage("m2026imp")} />
+                  <SectionCard icon="fa-solid fa-file-lines" title="PAPER - STYLE" meta="Exam structure and marking layout" href="#m2026anskey" onOpen={() => setActivePage("m2026anskey")} />
+                  <SectionCard icon="fa-solid fa-check-double" title="ANSWER KEY" meta="Solutions and reference answers" href="#m2026paperstyle" onOpen={() => setActivePage("m2026paperstyle")} />
+                </div>
+              </div>
+            );
+
+          
+
+          case "fee":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Term No 261" title="FEE ASSIGNMENT" description="Download available assignment sheets." />
+                <h2 className="home-section-title">Available files</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-book-open" title="ENGLISH" meta="FEE assignment sheet (English)" badge="New" href="https://drive.google.com/file/d/102P9S68GdZbD-n8wFk61BcGhEre1uL7g/view?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-book-open" title="GUJARATI" meta="FEE assignment sheet (Gujarati)" badge="New" href="https://drive.google.com/file/d/1AFKsykPCtOExtwGPZofpfuzUmZD5Qr58/view?usp=sharing" external />
+                </div>
+              </div>
+            );
+
+                 case "assingment":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Term No 261" title="Assignment" description="Lab manuals, FICT files, physics write-ups and FEE work." />
+                <h2 className="home-section-title">Assignments</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-book-open" title="ENGLISH LAB MANUAL ANSWER KEY" meta="Reference answer key PDF" href="https://drive.google.com/file/d/1Y5oUHMCItLBgSi5JJZTQrcCOXopQCuWd/view?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-folder-open" title="FICT" meta="Fundamentals of ICT assignments" badge="New" href="#fict" onOpen={() => setActivePage("fict")} />
+                  <SectionCard icon="fa-solid fa-atom" title="PHYSICS" meta="Practical write-ups" badge="New" href="#phycics" onOpen={() => setActivePage("phycics")} />
+                  <SectionCard icon="fa-solid fa-microchip" title="FEE" meta="Fundamentals of Electrical Engineering assignments" badge="New" href="#fee" onOpen={() => setActivePage("fee")} />
+                </div>
+              </div>
+            );
+
+          case "fict":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Term No 261" title="FICT" description="Fundamentals of Information and Communication Technology files." />
+                <h2 className="home-section-title">Available files</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-file-pdf" title="LAB MANUAL ANSWER KEY" meta="FICT Lab Manual Answer Key PDF" badge="New" href="https://drive.google.com/file/d/1Ur-Gv-CfUfAdN6A3qTAtnC4vGjCwHLc3/view?usp=drivesdk" external />
+                  <SectionCard icon="fa-solid fa-folder-open" title="OPEN FICT FOLDER" meta="View all files in Google Drive" href="https://drive.google.com/drive/folders/1MLK3FmLHa1a2kJtKEXtcLtB7Y_xSwXKd?usp=sharing" external />
+                </div>
+              </div>
+            );
+
+          case "phycics":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Write Up" title="PHYSICS" description="Modern Physics practical write-ups." />
+                <h2 className="home-section-title">Practicals</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 4A" meta="Parallel Plate Capacitor" badge="New" href="https://drive.google.com/file/d/1fJfllPyYkzDVUCbnuvAPNgzbhlqB_4jB/view?usp=drivesdk" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 4B" meta="Series & Parallel Combinations of Capacitors" badge="New" href="https://drive.google.com/file/d/1LwjGarLeJ0SmSN4bOAqpumzVeoBq-S41/view?usp=drivesdk" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 5" meta="Ultrasonic Interferometer" badge="New" href="https://drive.google.com/file/d/1nROyzoaELQwT_WnRI-qrVE_4nnEXIaDQ/view?usp=drivesdk" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 6" meta="Frequency of AC Mains" badge="New" href="https://drive.google.com/file/d/14mhBrHhLmfuw46fRuN-cdEKFwJY6i0Lh/view?usp=drivesdk" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 7" meta="For Only A1 Batch" badge="New" href="https://drive.google.com/file/d/1NpOY29DW-XZapAwiut0dMGJf3FCfC_XP/view?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 8" meta="For Only A1 Batch" badge="New" href="https://drive.google.com/file/d/1znlhOyjxDs4tUFb1TfgwTD18CAncXb-S/view?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-file-pdf" title="Practical 14" meta="For Only A1 Batch" badge="New" href="https://drive.google.com/file/d/1j9FgF9zbf1ib2e7_AXRFaLSkpAOGXcu8/view?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-folder-open" title="OPEN PHYSICS FOLDER" meta="View all files in Google Drive" href="https://drive.google.com/drive/folders/1GGdBwajHNll93HQ94bVfpD1FxvF_vY1C?usp=sharing" external />
+                </div>
+              </div>
+            );
+   
+
+          case "m2026imp":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Mid-Term Winter 2026" title="IMP" description="Subject-wise important questions folders." />
+                <h2 className="home-section-title">Subjects</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-book-open" title="ENGLISH" meta="Drive folder" href="https://drive.google.com/drive/folders/1OTablxpgfXqzzB2oHHmlxqrMxHxSq3wd?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-microchip" title="FEE" meta="Drive folder" href="https://drive.google.com/drive/folders/1fdzIqXPNRFcdTJ3sk-AMn67U0OeBqB0-?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-bolt" title="FOE" meta="Drive folder" href="https://drive.google.com/drive/folders/1YFIqGIFo2o4fO4Y_yS_OHOgF1kvX_CYp?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-calculator" title="MATHS" meta="Drive folder" href="https://drive.google.com/drive/folders/1Pk-LDNoEuYVJ7Q1v8NH3g1NM_YoO5a4V?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-atom" title="PHYSICS" meta="Drive folder" href="https://drive.google.com/drive/folders/1NuDFk3fwLLBy3O9XmmjMTI2tuwT6d28y?usp=sharing" external />
+                </div>
+              </div>
+            );
+
+          case "m2026paperstyle":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Mid-Term Winter 2026" title="ANSWER KEY" description="Subject-wise mid-term answer keys." />
+                <h2 className="home-section-title">Subjects</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-book-open" title="ENGLISH" meta="Answer key document" href="https://drive.google.com/file/d/1e5x2RoVMmc_eagOc3QgvyjDKXk9OEK_n/view?usp=drive_link" external />
+                  <SectionCard icon="fa-solid fa-microchip" title="FEE" meta="Answer key document" href="https://drive.google.com/file/d/15a24UOcqPJl7QbnQPPnxceDTwR1r3avS/view?usp=drive_link" external />
+                  <SectionCard icon="fa-solid fa-bolt" title="FOE" meta="Answer key document" href="https://drive.google.com/file/d/1FuYFUmp7lw2HCDtX7dSTbpDTVNAX8pX7/view?usp=drive_link" external />
+                  <SectionCard icon="fa-solid fa-calculator" title="MATHS" meta="Answer key document" href="https://drive.google.com/file/d/1kROSWt_POPh8EaqPGMMdxrrg6lrHgt2w/view?usp=drive_link" external />
+                  <SectionCard icon="fa-solid fa-atom" title="PHYSICS" meta="Answer key document" href="https://drive.google.com/file/d/1383gCUGMLmZ_xB5qLK61-54sezXfgOLs/view?usp=drive_link" external />
+                </div>
+              </div>
+            );
+
+          case "m2026anskey":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Mid-Term Winter 2026" title="PAPER - STYLE" description="Subject-wise mid-term paper pattern folders." />
+                <h2 className="home-section-title">Subjects</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-book-open" title="ENGLISH" meta="Paper style folder" href="https://drive.google.com/drive/folders/1zwjoZEZp5U_HdxFQZj8l8kNwD2FbvBcL?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-microchip" title="FEE" meta="Paper style folder" href="https://drive.google.com/drive/folders/17-_-DI_BynZ7Z6pGy4qA5YxtVF7_zCrd?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-bolt" title="FOE" meta="Paper style folder" href="https://drive.google.com/drive/folders/16Nb2I7kBdLmRQ413_RSfcNkb9o0Elzsv?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-calculator" title="MATHS" meta="Paper style folder" href="https://drive.google.com/drive/folders/1Gn0qN_2mQqPNYQNc331ic8LI7W4evxZR?usp=sharing" external />
+                  <SectionCard icon="fa-solid fa-atom" title="PHYSICS" meta="Paper style folder" href="https://drive.google.com/drive/folders/1sXTcJXetEv1X4V7K9DHlBLNJ9pnmBzO6?usp=sharing" external />
+                </div>
+              </div>
+            );
+
+          case "sem1":
+            return (
+              <div className="container home">
+                <SectionHero
+                  subtitle="Diploma In ECE — 2026-2027"
+                  title="Semester - 1"
+                  description="Weekly schedule, marking scheme and all 7 subjects."
+                  stats={[
+                    { value: "21", label: "Credits" },
+                    { value: "800", label: "Total marks" },
+                    { value: "7", label: "Subjects" },
+                  ]}
+                />
+                <div className="section">
+                  <h2>Lecture : Theory : Practical</h2>
+                  <p className="sub">Teaching schedule of week (all subjects)</p>
+                  <div className="info"><span className="label">Lecture :</span> <span className="value">13</span></div>
+                  <div className="info"><span className="label">Theory :</span> <span className="value">2</span></div>
+                  <div className="info"><span className="label">Practical :</span> <span className="value">14</span></div>
+                  <div className="info"><span className="label">Credits (Practical/2 + Theory + Lecture) :</span> <span className="value">21</span></div>
+                </div>
+                <div className="section">
+                  <h2>Total Marking (All Subjects)</h2>
+                  <div className="partition">
+                    <div className="box">
+                      <h3>Theory</h3>
+                      <div className="info"><span className="label">End-Semester Exam (ESE) :</span> <span className="value">350</span></div>
+                      <div className="info"><span className="label">Progressive Assignment (PA) :</span> <span className="value">150</span></div>
+                    </div>
+                    <div className="box">
+                      <h3>Practical</h3>
+                      <div className="info"><span className="label">End-Semester Exam (ESE) :</span> <span className="value">150</span></div>
+                      <div className="info"><span className="label">Progressive Assignment (PA) :</span> <span className="value">150</span></div>
+                    </div>
+                  </div>
+                  <div className="total">
+                    <span className="label">Total Marks (all subjects) :</span> <span className="value">800</span>
+                  </div>
+                </div>
+                <h2 className="home-section-title">Total Subjects : 7</h2>
+                <div className="home-grid">
+                  {Object.entries(SUBJECT_RESOURCES).map(([pageKey, subj]) => (
+                    <SectionCard
+                      key={pageKey}
+                      icon="fa-solid fa-book"
+                      title={subj.name}
+                      meta={`Subject Code : ${subj.code}`}
+                      href={"#" + pageKey}
+                      onOpen={() => setActivePage(pageKey)}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+
+          case "sem2":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="Diploma In ECE" title="Semester - 2" description="Semester 2 resources will appear here." />
+              </div>
+            );
+
+            case "gtu-p":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="07 Jan - 29 Jan 2027" title="GTU EXAM" description="Previous year question papers, notes and practice for GTU exams." />
+                <ExamCountdown />
+                <ExamTimetableSection />
+                <h2 className="home-section-title">Preparation tracks</h2>
+                <div className="home-grid">
+                  <SectionCard highlight icon="fa-solid fa-folder-open" title="PYQs" meta="Previous year GTU question papers" badge="New" flag="Exam 07 Jan 2027" href="#gtu-pyq" onOpen={() => setActivePage("gtu-pyq")} />
+                  <SectionCard icon="fa-solid fa-atom" title="Notes" meta="Coming soon" href="Soon.html" />
+                  <SectionCard icon="fa-solid fa-microchip" title="Practice" meta="MCQ, True/False, blanks & one-word PYQ drill" badge="New" href="#gtu-practice" onOpen={() => setActivePage("gtu-practice")} />
+                </div>
+              </div>
+            );
+
+            
+          case "gtu-practice":
+            return <PracticeSectionPage onOpenPyqArchive={() => setActivePage("gtu-pyq")} />;
+
+          case "gtu-pyq":
+            return (
+              <div className="container home">
+                <SectionHero subtitle="~5-10 Jan 2027" title="GTU PYQs" description="Select a year archive to view subject question papers." />
+                <h2 className="home-section-title">Archives</h2>
+                <div className="home-grid">
+                  <SectionCard icon="fa-solid fa-folder-open" title="Last 1st Year" meta="Winter 2025 papers" badge="New" href="#gtu-pyq-y1" onOpen={() => setActivePage("gtu-pyq-y1")} />
+                  <SectionCard icon="fa-solid fa-folder-open" title="Last 2nd Year" meta="Winter 2024 papers" badge="New" href="#gtu-pyq-y2" onOpen={() => setActivePage("gtu-pyq-y2")} />
+                  <SectionCard icon="fa-solid fa-folder-open" title="Last 3rd Year" meta="Winter 2023 papers" badge="New" href="#gtu-pyq-y3" onOpen={() => setActivePage("gtu-pyq-y3")} />
+                </div>
+              </div>
+            );
+
+          case "gtu-pyq-y1":
+          case "gtu-pyq-y2":
+          case "gtu-pyq-y3": {
+            const yrKey = activePage === "gtu-pyq-y1" ? "Y1" : activePage === "gtu-pyq-y2" ? "Y2" : "Y3";
+            const yr = GTU_PYQ_ARCHIVE[yrKey];
+            const subjects = [
+              { name: "FEE", icon: "fa-microchip", meta: "Fundamentals of Electrical Engineering" },
+              { name: "FOE", icon: "fa-bolt", meta: "Fundamentals of Electronics" },
+              { name: "PHYSICS", icon: "fa-atom", meta: "Modern Physics" },
+              { name: "ENGLISH", icon: "fa-book-open", meta: "Communication Skills in English" },
+              { name: "MATHS", icon: "fa-calculator", meta: "Mathematics-I" }
+            ];
+
+            return (
+              <div className="container home">
+                <SectionHero
+                  subtitle={`WINTER ${yr.season}`}
+                  title={`Last ${yr.yearNumber} Year`}
+                  description={`GTU Winter ${yr.season} question papers by subject.`}
+                />
+                <h2 className="home-section-title">Subjects</h2>
+                <div className="home-grid">
+                  {subjects.map((subject) => {
+                    const rawUrl = yr.links[subject.name];
+                    const href = rawUrl.includes("drive.google.com") ? `${rawUrl}?usp=sharing` : rawUrl;
+                    return (
+                      <SectionCard
+                        key={subject.name}
+                        icon={`fa-solid ${subject.icon}`}
+                        title={subject.name}
+                        meta={subject.meta}
+                        badge="New"
+                        href={href}
+                        external
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          }
+
+          case "home":
+          default:
+            return <HomePage onSelectPage={(key) => setActivePage(key)} />;
+        }
+      }
+    }
+
+    ReactDOM.render(<App />, document.getElementById("root"));
+  </script>
+</body>
+</html>
