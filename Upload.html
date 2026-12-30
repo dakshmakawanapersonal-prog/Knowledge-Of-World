@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ADD TERMINAL | EC - Diploma</title>
+
+<meta name="theme-color" content="#151412">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    /* =========================================
+       DESIGN TOKENS
+       Same palette as the site's css.css: charcoal page,
+       cream ink, cyan accent.
+    ========================================= */
+    :root {
+      --bg-page: #151412;
+      --surface-low: #3b3935;
+      --surface-card: #2b2926;
+      --surface-header: #1E1D1B;
+
+      --ink-primary: #ebe2c6;
+      --ink-strong: #fff6db;
+      --ink-secondary: #bdb39b;
+      --ink-on-accent: #151412;
+
+      --accent: #7FD8FF;
+      --accent-color: #7FD8FF; /* kept: the upload status link uses this name */
+      --accent-soft: #8196F5;
+      --status-success: #8BE4B6;
+      --status-error: #FA9387;
+
+      --border-subtle: rgba(235, 226, 198, 0.10);
+      --border-strong: rgba(235, 226, 198, 0.20);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.45);
+
+      --radius-card: 18px;
+      --radius-control: 10px;
+      --focus-ring: 0 0 0 3px rgba(127, 216, 255, 0.40);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      background-image: radial-gradient(1100px 520px at 50% -10%, rgba(127, 216, 255, 0.07), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--ink-primary);
+      min-height: 100dvh;
+      padding: clamp(20px, 5vh, 56px) 18px 44px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(127, 216, 255, 0.35);
+      color: var(--ink-strong);
+    }
+
+    /* =========================================
+       PAGE + CARD
+    ========================================= */
+    .page {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      background: var(--surface-header);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 26px 20px 22px;
+      text-align: center;
+      box-shadow:
+        inset 0 1px 0 rgba(235, 226, 198, 0.07),
+        0 18px 40px rgba(0, 0, 0, 0.45);
+      animation: cardIn 0.4s ease-out both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(560px 320px at 84% -34%, rgba(127, 216, 255, 0.13), transparent 70%),
+        linear-gradient(180deg, rgba(235, 226, 198, 0.045), transparent 34%);
+      pointer-events: none;
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       HEADER: icon badge, title, tagline chip
+    ========================================= */
+    .main-icon {
+      position: relative;
+      z-index: 1;
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--accent);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 0 0 1px rgba(21, 20, 18, 0.12);
+      color: var(--ink-on-accent);
+      font-size: 22px;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      color: var(--ink-strong);
+      font-size: clamp(24px, 7vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 100%;
+      margin-top: 10px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1.45;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .subtitle::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* =========================================
+       UPLOAD AREA
+    ========================================= */
+    .upload-card {
+      position: relative;
+      z-index: 1;
+      margin-top: 24px;
+    }
+
+    .upload-card p.hint {
+      max-width: 38ch;
+      margin: 0 auto 12px;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    /* Upload rules (size & format) matching theme */
+    .upload-rules {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .upload-rule-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .upload-rule-row i {
+      color: var(--accent);
+      font-size: 11.5px;
+      margin-top: 2px;
+      flex: 0 0 auto;
+    }
+
+    .upload-rule-row strong {
+      color: var(--ink-strong);
+      font-weight: 700;
+    }
+
+    .dropzone {
+      position: relative;
+      border: 1px dashed rgba(235, 226, 198, 0.22);
+      border-radius: 14px;
+      background: var(--bg-page);
+      padding: 24px 18px 22px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: rgba(127, 216, 255, 0.55);
+      border-style: solid;
+      background: rgba(127, 216, 255, 0.07);
+      box-shadow: inset 0 0 0 1px rgba(127, 216, 255, 0.14);
+    }
+
+    .dropzone:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .dropzone i.drop-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: rgba(127, 216, 255, 0.10);
+      border: 1px solid rgba(127, 216, 255, 0.22);
+      color: var(--accent);
+      font-size: 18px;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .dropzone:hover i.drop-icon,
+    .dropzone.dragover i.drop-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-on-accent);
+    }
+
+    .dropzone-title {
+      color: var(--ink-strong);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+
+    .dropzone-sub {
+      color: var(--ink-secondary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .browse-link {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    /* Selected file row */
+    .file-preview {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .file-preview.active {
+      display: flex;
+    }
+
+    .file-meta {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .file-name {
+      color: var(--ink-strong);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-size {
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .clear-btn {
+      flex: 0 0 auto;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 7px 11px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .clear-btn:hover {
+      border-color: rgba(250, 147, 135, 0.55);
+      color: var(--status-error);
+      background: rgba(250, 147, 135, 0.08);
+    }
+
+    .clear-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Status message */
+    .status-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .status-box.success {
+      display: block;
+      color: var(--ink-primary);
+      background: rgba(127, 216, 255, 0.10);
+      border: 1px solid rgba(127, 216, 255, 0.35);
+    }
+
+    .status-box.success strong {
+      color: var(--ink-strong);
+    }
+
+    .status-box.info {
+      display: block;
+      color: var(--ink-primary);
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+    }
+
+    .status-box.error {
+      display: block;
+      color: var(--status-error);
+      background: rgba(250, 147, 135, 0.10);
+      border: 1px solid rgba(250, 147, 135, 0.38);
+    }
+
+    /* =========================================
+       FIELDS
+    ========================================= */
+    .field-divider {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 12px;
+      color: var(--ink-secondary);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    .field-divider::after {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: var(--border-subtle);
+    }
+
+    .input-group {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .input-group > i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      pointer-events: none;
+      transition: color 0.16s ease;
+    }
+
+    .input-group:focus-within > i {
+      color: var(--accent);
+    }
+
+    .input-group input {
+      width: 100%;
+      height: 48px;
+      background: var(--bg-page);
+      color: var(--ink-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      outline: none;
+      padding: 0 14px 0 42px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .input-group input::placeholder {
+      color: rgba(189, 179, 155, 0.70);
+      font-weight: 500;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent);
+      background: #191816;
+      box-shadow: var(--focus-ring);
+    }
+
+    /* Optional OTP */
+    .otp-box {
+      display: none;
+      position: relative;
+      z-index: 1;
+      margin: 2px 0 12px;
+      padding: 14px;
+      background: var(--bg-page);
+      border: 1px solid rgba(127, 216, 255, 0.30);
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .otp-box.active {
+      display: block;
+    }
+
+    .otp-box label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--ink-strong);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .otp-row input {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 44px;
+      background: var(--surface-card);
+      color: var(--ink-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .otp-row input::placeholder {
+      color: rgba(189, 179, 155, 0.70);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .otp-row input:focus {
+      border-color: var(--accent);
+      box-shadow: var(--focus-ring);
+    }
+
+    .otp-btn {
+      width: 100%;
+      height: 40px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface-card);
+      color: var(--ink-strong);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .otp-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-low);
+    }
+
+    .otp-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .otp-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* =========================================
+       SUBMIT BUTTON
+    ========================================= */
+    #UploadButton {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 52px;
+      margin-top: 18px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: var(--ink-on-accent);
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    #UploadButton i {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    #UploadButton:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(127, 216, 255, 0.30);
+    }
+
+    #UploadButton:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    #UploadButton:focus-visible {
+      outline: 2px solid var(--ink-strong);
+      outline-offset: 3px;
+    }
+
+    #UploadButton:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* =========================================
+       TYPING NOTICE OVERLAY
+    ========================================= */
+    .ec-notice-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: rgba(21, 20, 18, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .ec-notice-backdrop.active {
+      display: flex;
+    }
+
+    .ec-notice-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 24px 22px;
+      box-shadow: var(--shadow-hover);
+      text-align: left;
+      animation: cardIn 0.25s ease-out both;
+    }
+
+    .ec-notice-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--ink-strong);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .ec-notice-header i {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .ec-notice-text {
+      min-height: 54px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .ec-notice-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 1.05em;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      background: var(--accent);
+      animation: ecBlink 0.75s steps(1, end) infinite;
+    }
+
+    @keyframes ecBlink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .ec-notice-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .ec-notice-btn {
+      width: auto;
+      min-width: 96px;
+      height: 38px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--ink-on-accent);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .ec-notice-btn:hover {
+      background: var(--surface-low);
+      color: var(--ink-strong);
+      transform: translateY(-1px);
+    }
+
+    .ec-notice-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (min-width: 640px) {
+      body {
+        padding: 56px 24px 64px;
+      }
+
+      .card {
+        max-width: 560px;
+        padding: 32px 28px 26px;
+      }
+
+      .main-icon {
+        width: 58px;
+        height: 58px;
+        font-size: 24px;
+      }
+
+      .dropzone {
+        padding: 30px 22px 26px;
+      }
+
+      .otp-row {
+        grid-template-columns: 1fr auto auto;
+      }
+
+      .otp-row input {
+        grid-column: auto;
+      }
+
+      .otp-btn {
+        width: auto;
+        padding: 0 16px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 16px 12px 32px;
+      }
+
+      .card {
+        padding: 22px 15px 18px;
+      }
+
+      .subtitle {
+        font-size: 9.5px;
+        letter-spacing: 0.07em;
+      }
+
+      .dropzone {
+        padding: 20px 14px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .ec-notice-box {
+        animation: none;
+      }
+
+      .ec-notice-cursor {
+        animation: none;
+      }
+
+      .dropzone,
+      .input-group input,
+      .otp-btn,
+      #UploadButton,
+      .clear-btn {
+        transition: none;
+      }
+
+      #UploadButton:hover:not(:disabled) {
+        transform: none;
+      }
+    }
+</style>
+
+<script>
+    // Editable default timing (in milliseconds)
+    const NOTICE_CONFIG = {
+      typingDurationMs: 1200,
+      autoCloseMs: 0
+    };
+
+    let activeNoticeTimer = null;
+    let activeAutoCloseTimer = null;
+
+    function ensureNoticeDom() {
+      let backdrop = document.getElementById("ecNoticeBackdrop");
+      if (backdrop) return backdrop;
+
+      backdrop = document.createElement("div");
+      backdrop.id = "ecNoticeBackdrop";
+      backdrop.className = "ec-notice-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+
+      backdrop.innerHTML = `
+        <div class="ec-notice-box">
+          <div class="ec-notice-header">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="ecNoticeTitle">Notice</span>
+          </div>
+          <div class="ec-notice-text"><span id="ecNoticeTyped"></span><span class="ec-notice-cursor" id="ecNoticeCursor"></span></div>
+          <div class="ec-notice-actions">
+            <button type="button" class="ec-notice-btn" id="ecNoticeOkBtn">OK</button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(backdrop);
+
+      document.getElementById("ecNoticeOkBtn").addEventListener("click", closeNotice);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeNotice();
+      });
+
+      return backdrop;
+    }
+
+    function closeNotice() {
+      clearTimeout(activeNoticeTimer);
+      clearTimeout(activeAutoCloseTimer);
+      const backdrop = document.getElementById("ecNoticeBackdrop");
+      if (backdrop) {
+        backdrop.classList.remove("active");
+      }
+    }
+
+    function showNotice(message, options = {}) {
+      const backdrop = ensureNoticeDom();
+      const titleEl = document.getElementById("ecNoticeTitle");
+      const typedEl = document.getElementById("ecNoticeTyped");
+      const cursorEl = document.getElementById("ecNoticeCursor");
+
+      clearTimeout(activeNoticeTimer);
+      clearTimeout(activeAutoCloseTimer);
+
+      const text = String(message ?? "");
+      const duration = options.typingDurationMs ?? NOTICE_CONFIG.typingDurationMs;
+      const autoClose = options.autoCloseMs ?? NOTICE_CONFIG.autoCloseMs;
+
+      titleEl.textContent = options.title || "Notice";
+      typedEl.textContent = "";
+      cursorEl.style.display = "inline-block";
+      backdrop.classList.add("active");
+
+      if (text.length === 0 || duration <= 0) {
+        typedEl.textContent = text;
+        cursorEl.style.display = "none";
+        if (autoClose > 0) {
+          activeAutoCloseTimer = setTimeout(closeNotice, autoClose);
+        }
+        return;
+      }
+
+      const stepDelay = Math.max(10, Math.floor(duration / text.length));
+      let index = 0;
+
+      function typeNextChar() {
+        index += 1;
+        typedEl.textContent = text.slice(0, index);
+
+        if (index < text.length) {
+          activeNoticeTimer = setTimeout(typeNextChar, stepDelay);
+        } else {
+          cursorEl.style.display = "none";
+          if (autoClose > 0) {
+            activeAutoCloseTimer = setTimeout(closeNotice, autoClose);
+          }
+        }
+      }
+
+      typeNextChar();
+    }
+</script>
+</head>
+
+<body>
+
+<div class="page">
+<div class="card">
+
+<div id="loginPanel">
+
+    <div class="main-icon">
+        <i class="fa-solid fa-upload"></i>
+    </div>
+
+    <h1>UPLOAD</h1>
+
+    <div class="subtitle">
+        This Helps Many Engineering Student
+    </div>
+
+    <div class="upload-card">
+        <p class="hint">Drag &amp; drop a file or browse from your device to upload directly to Google Drive</p>
+
+        <div class="upload-rules" aria-label="Upload requirements">
+          <div class="upload-rule-row">
+            <i class="fa-solid fa-weight-hanging"></i>
+            <span><strong>Max File Size:</strong> <span id="maxSizeLabel">25 MB</span> (safe limit for Google Drive web upload)</span>
+          </div>
+          <div class="upload-rule-row">
+            <i class="fa-solid fa-file-lines"></i>
+            <span><strong>Allowed Formats:</strong> <span id="allowedFormatsLabel">PDF, DOC, DOCX, PPT, PPTX, XLS, XLSX, TXT, PNG, JPG, JPEG</span></span>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drag and drop file or click to browse">
+          <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+          <div class="dropzone-title">Drag &amp; drop your file here</div>
+          <div class="dropzone-sub">or <span class="browse-link">browse from file</span></div>
+          <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" />
+        </div>
+
+        <div id="filePreview" class="file-preview">
+          <div class="file-meta">
+            <div id="fileName" class="file-name"></div>
+            <div id="fileSize" class="file-size"></div>
+          </div>
+          <button type="button" id="clearFileBtn" class="clear-btn">Remove</button>
+        </div>
+
+        <div id="statusBox" class="status-box"></div>
+    </div>
+
+    <div class="field-divider"><span>Your details</span></div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-key"></i>
+        <input
+            type="text"
+            id="enrollmentid"
+            placeholder="Enrollment Number (12 digits)"
+            inputmode="numeric"
+            maxlength="12"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-user"></i>
+        <input
+            type="text"
+            id="username"
+            placeholder="Your Name"
+            autocomplete="off"
+            required
+        >
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-envelope"></i>
+        <input
+            type="email"
+            id="emailid"
+            placeholder="Email (optional)"
+            autocomplete="off"
+        >
+    </div>
+
+    <div id="otpBox" class="otp-box">
+        <label for="otpInput">Optional: Enter 6-digit OTP sent to your email</label>
+        <div class="otp-row">
+            <input type="text" id="otpInput" maxlength="6" placeholder="6-digit OTP" autocomplete="off">
+            <button type="button" id="verifyOtpBtn" class="otp-btn">Verify OTP</button>
+            <button type="button" id="resendOtpBtn" class="otp-btn">Resend</button>
+        </div>
+    </div>
+
+    <div class="input-group">
+        <i class="fa-solid fa-phone"></i>
+        <input
+            type="text"
+            id="phonenumber"
+            placeholder="Phone Number (optional)"
+            autocomplete="off"
+        >
+    </div>
+
+    <button id="UploadButton">
+        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+        &nbsp; UPLOAD
+    </button>
+
+</div>
+
+</div>
+</div>
+
+<script type="module">
+/* =========================================
+   GOOGLE DRIVE WEB APP & UPLOAD CONFIG
+========================================= */
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzM-xN6yKmrGP9g9NSLjIJy4sNHjCwIMXrU921RbP5ad8GxF4HY-ilhFD-8aziI3NB6/exec";
+
+// Safe browser-side limit for Google Apps Script base64 JSON POST
+// (Apps Script request payload limit is ~50 MB; base64 adds ~33% overhead)
+const MAX_FILE_SIZE_MB = 25;
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+const ALLOWED_EXTENSIONS = [
+  "pdf", "doc", "docx", "ppt", "pptx", "xls", "xlsx", "txt", "png", "jpg", "jpeg"
+];
+
+/* =========================================
+   FIREBASE
+========================================= */
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+    getDatabase,
+    ref,
+    set,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDijtPeL8_8xUjd-3MH3u0Z8qhOEUMPqI",
+    authDomain: "mrindiangamerdb.firebaseapp.com",
+    databaseURL: "https://mrindiangamerdb-default-rtdb.firebaseio.com",
+    projectId: "mrindiangamerdb",
+    storageBucket: "mrindiangamerdb.firebasestorage.app",
+    messagingSenderId: "776760304090",
+    appId: "1:776760304090:web:b229855ce011eebf28a0e3",
+    measurementId: "G-DJQK8ZG7PZ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
+
+let signedInUser = null;
+let isEmailVerified = false;
+let generatedOtp = null;
+let otpVerifiedEmail = "";
+
+onAuthStateChanged(auth, (user) => {
+  signedInUser = user;
+  if (user && user.email && !document.getElementById("emailid").value.trim()) {
+    document.getElementById("emailid").value = user.email;
+  }
+});
+
+async function signInWithGoogle() {
+  const result = await signInWithPopup(auth, googleProvider);
+  signedInUser = result.user;
+  if (signedInUser.email && !document.getElementById("emailid").value.trim()) {
+    document.getElementById("emailid").value = signedInUser.email;
+  }
+  return signedInUser;
+}
+
+/* =========================================
+   DOM REFERENCES & RULE DISPLAY
+========================================= */
+const dropzone = document.getElementById("dropzone");
+const fileInput = document.getElementById("fileInput");
+const filePreview = document.getElementById("filePreview");
+const fileNameEl = document.getElementById("fileName");
+const fileSizeEl = document.getElementById("fileSize");
+const clearFileBtn = document.getElementById("clearFileBtn");
+const uploadButton = document.getElementById("UploadButton");
+const statusBox = document.getElementById("statusBox");
+
+const enrollmentInput = document.getElementById("enrollmentid");
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("emailid");
+const phoneInput = document.getElementById("phonenumber");
+
+const otpBox = document.getElementById("otpBox");
+const otpInput = document.getElementById("otpInput");
+const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+const resendOtpBtn = document.getElementById("resendOtpBtn");
+
+// Sync displayed limits with JS constants
+document.getElementById("maxSizeLabel").textContent = `${MAX_FILE_SIZE_MB} MB`;
+document.getElementById("allowedFormatsLabel").textContent =
+  ALLOWED_EXTENSIONS.map((ext) => ext.toUpperCase()).join(", ");
+fileInput.setAttribute(
+  "accept",
+  ALLOWED_EXTENSIONS.map((ext) => `.${ext}`).join(",")
+);
+
+let selectedFile = null;
+
+function formatBytes(bytes) {
+  if (bytes === 0) return "0 Bytes";
+  const k = 1024;
+  const sizes = ["Bytes", "KB", "MB", "GB"];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+}
+
+function setStatus(type, message) {
+  statusBox.className = `status-box ${type}`;
+  statusBox.innerHTML = message;
+}
+
+function clearStatus() {
+  statusBox.className = "status-box";
+  statusBox.innerHTML = "";
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function getFileExtension(filename) {
+  const parts = String(filename || "").split(".");
+  if (parts.length < 2) return "";
+  return parts.pop().toLowerCase();
+}
+
+function validateFileInBrowser(file) {
+  if (!file) {
+    return { valid: false, message: "Please select or drop a file first." };
+  }
+
+  if (file.size === 0) {
+    return { valid: false, message: "The selected file is empty. Please choose a valid file." };
+  }
+
+  const ext = getFileExtension(file.name);
+  if (!ext || !ALLOWED_EXTENSIONS.includes(ext)) {
+    return {
+      valid: false,
+      message: `Unsupported file format (.${ext || "unknown"}). Allowed formats: ${ALLOWED_EXTENSIONS.map((e) => e.toUpperCase()).join(", ")}.`
+    };
+  }
+
+  if (file.size > MAX_FILE_SIZE_BYTES) {
+    return {
+      valid: false,
+      message: `File is too large (${formatBytes(file.size)}). Maximum allowed size is ${MAX_FILE_SIZE_MB} MB.`
+    };
+  }
+
+  return { valid: true };
+}
+
+function generateUniqueCode(length = 4) {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const values = new Uint32Array(length);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(values);
+  } else {
+    for (let i = 0; i < length; i++) {
+      values[i] = Math.floor(Math.random() * 1000000);
+    }
+  }
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += chars[values[i] % chars.length];
+  }
+  return result;
+}
+
+function generateUniqueFileName(enrollmentId, originalFileName) {
+  const uniqueCode = generateUniqueCode(4);
+  return `${enrollmentId}_${uniqueCode}_${originalFileName}`;
+}
+
+function toBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
+    reader.onerror = () => reject(new Error("Could not read file in browser."));
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleFileSelection(file) {
+  if (!file) return;
+
+  const check = validateFileInBrowser(file);
+  if (!check.valid) {
+    resetSelection();
+    setStatus("error", escapeHtml(check.message));
+    showNotice(check.message, { title: "INVALID FILE" });
+    return;
+  }
+
+  selectedFile = file;
+  fileNameEl.textContent = file.name;
+  fileSizeEl.textContent = `${formatBytes(file.size)} • ${getFileExtension(file.name).toUpperCase()}`;
+  filePreview.classList.add("active");
+  clearStatus();
+}
+
+function resetSelection() {
+  selectedFile = null;
+  fileInput.value = "";
+  filePreview.classList.remove("active");
+  fileNameEl.textContent = "";
+  fileSizeEl.textContent = "";
+}
+
+// Keep Enrollment Number numeric only
+enrollmentInput.addEventListener("input", () => {
+  enrollmentInput.value = enrollmentInput.value.replace(/\D/g, "").slice(0, 12);
+});
+
+emailInput.addEventListener("input", () => {
+  if (emailInput.value.trim().toLowerCase() !== otpVerifiedEmail) {
+    isEmailVerified = false;
+    generatedOtp = null;
+  }
+});
+
+async function triggerOtpSend(email) {
+  const code = String(Math.floor(100000 + Math.random() * 900000));
+  generatedOtp = code;
+  otpVerifiedEmail = email.toLowerCase();
+  isEmailVerified = false;
+  if (typeof sendOtpEmail === "function") {
+    await sendOtpEmail(email, code);
+  }
+  otpBox.classList.add("active");
+  setStatus("success", `OTP sent to <strong>${escapeHtml(email)}</strong>. Enter it above to verify (optional).`);
+}
+
+verifyOtpBtn.addEventListener("click", () => {
+  const entered = otpInput.value.trim();
+  const currentEmail = emailInput.value.trim().toLowerCase();
+
+  if (!generatedOtp || currentEmail !== otpVerifiedEmail) {
+    setStatus("error", "Please request a new OTP for this email address.");
+    return;
+  }
+
+  if (entered !== generatedOtp) {
+    setStatus("error", "Invalid OTP. Please check and try again.");
+    return;
+  }
+
+  isEmailVerified = true;
+  otpBox.classList.remove("active");
+  otpInput.value = "";
+  setStatus("success", "Email verified successfully. Click UPLOAD to submit.");
+});
+
+resendOtpBtn.addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  if (!email) {
+    setStatus("error", "Please enter your Email first.");
+    return;
+  }
+
+  resendOtpBtn.disabled = true;
+  clearStatus();
+  try {
+    await triggerOtpSend(email);
+  } catch (err) {
+    setStatus("error", escapeHtml(err.message));
+  } finally {
+    resendOtpBtn.disabled = false;
+  }
+});
+
+dropzone.addEventListener("click", () => fileInput.click());
+dropzone.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fileInput.click();
+  }
+});
+
+fileInput.addEventListener("change", (e) => {
+  if (e.target.files && e.target.files[0]) {
+    handleFileSelection(e.target.files[0]);
+  }
+});
+
+["dragenter", "dragover"].forEach((eventName) => {
+  dropzone.addEventListener(eventName, (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.add("dragover");
+  });
+});
+
+["dragleave", "drop"].forEach((eventName) => {
+  dropzone.addEventListener(eventName, (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dropzone.classList.remove("dragover");
+  });
+});
+
+dropzone.addEventListener("drop", (e) => {
+  const files = e.dataTransfer?.files;
+  if (files && files.length > 0) {
+    handleFileSelection(files[0]);
+  }
+});
+
+clearFileBtn.addEventListener("click", () => {
+  resetSelection();
+  clearStatus();
+});
+
+function onUploadSuccess(uploadResult, fileUrl) {
+  // Add your custom post-upload logic here
+}
+
+/* =========================================
+   GOOGLE DRIVE UPLOAD HELPER
+========================================= */
+async function uploadToGoogleDrive(file, generatedFileName, enrollmentId, userName) {
+  const base64 = await toBase64(file);
+
+  const response = await fetch(WEB_APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      filename: generatedFileName,
+      originalFilename: file.name,
+      enrollmentNumber: enrollmentId,
+      userName: userName,
+      mimeType: file.type || "application/octet-stream",
+      base64
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error(`Google Drive server returned HTTP ${response.status}.`);
+  }
+
+  const rawText = await response.text();
+  let data;
+  try {
+    data = JSON.parse(rawText);
+  } catch {
+    throw new Error("Unexpected response from Google Drive web app. Make sure doPost() returns JSON with the file link.");
+  }
+
+  // Handle negative responses from Apps Script
+  if (
+    data.success === false ||
+    data.ok === false ||
+    String(data.status || "").toLowerCase() === "error" ||
+    data.error
+  ) {
+    throw new Error(data.message || data.error || "Google Drive rejected the file upload.");
+  }
+
+  // Extract fileId and fileUrl from top-level or nested objects (e.g. data.file, data.data, data.result)
+  const sources = [data, data?.file, data?.data, data?.result].filter(
+    (obj) => obj && typeof obj === "object"
+  );
+
+  let fileId = null;
+  for (const obj of sources) {
+    const candidateId = obj.fileId || obj.file_id || obj.id || null;
+    if (candidateId && typeof candidateId === "string") {
+      fileId = candidateId.trim();
+      break;
+    }
+  }
+
+  const urlKeys = [
+    "fileUrl", "file_url", "fileLink", "file_link", "url",
+    "driveUrl", "driveLink", "drive_url", "viewUrl", "webViewLink",
+    "downloadUrl", "shareLink", "shareUrl", "link", "href"
+  ];
+
+  let fileUrl = "";
+  for (const obj of sources) {
+    for (const key of urlKeys) {
+      if (typeof obj[key] === "string" && obj[key].trim().startsWith("http")) {
+        fileUrl = obj[key].trim();
+        break;
+      }
+    }
+    if (fileUrl) break;
+  }
+
+  // Fallback: scan any string property for a Google Drive / Docs URL
+  if (!fileUrl) {
+    for (const obj of sources) {
+      for (const val of Object.values(obj)) {
+        if (
+          typeof val === "string" &&
+          /^https?:\/\/(drive|docs)\.google\.com\//i.test(val.trim())
+        ) {
+          fileUrl = val.trim();
+          break;
+        }
+      }
+      if (fileUrl) break;
+    }
+  }
+
+  // Fallback: build standard Google Drive link if fileId was returned
+  if (!fileUrl && fileId) {
+    fileUrl = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view`;
+  }
+
+  if (!fileUrl) {
+    const preview = rawText.trim().slice(0, 220);
+    throw new Error(
+      `Google Drive did not return a file link or file ID. Response was: ${preview || "(empty)"}`
+    );
+  }
+
+  return {
+    raw: data,
+    fileId,
+    fileUrl
+  };
+}
+
+/* =========================================
+   FIREBASE SAVE HELPER
+========================================= */
+async function saveToFirebase({
+  enrollmentId,
+  userName,
+  originalFileName,
+  generatedFileName,
+  fileLink,
+  fileId,
+  fileSize,
+  mimeType,
+  email,
+  phone
+}) {
+  const safeId = fileId ? String(fileId).replace(/[.#$[\]/]/g, "_") : "file";
+  const recordKey = `${Date.now()}_${safeId}`;
+
+  const payload = {
+    Enrollment_Number: enrollmentId,
+    name: userName,
+    rating: 0,
+    originalFileName: originalFileName,
+    generatedFileName: generatedFileName,
+    fileLink: fileLink,
+    fileUrl: fileLink,
+    timestamp: serverTimestamp(),
+    uploadedAt: serverTimestamp(),
+    fileId: fileId || null,
+    fileSize: fileSize ?? 0,
+    mimeType: mimeType || "application/octet-stream",
+    createdBy: userName
+  };
+
+  // Optional details — saved only when provided
+  if (email) {
+    payload.email = email;
+    payload.emailVerified = Boolean(isEmailVerified);
+  }
+  if (phone) {
+    payload.Phone_Number = phone;
+  }
+  if (signedInUser) {
+    if (signedInUser.email) payload.Email_id = signedInUser.email;
+    if (signedInUser.uid) payload.UID = signedInUser.uid;
+  }
+
+  await set(ref(db, `EC - Diploma/FileUploads/UP${recordKey}`), payload);
+}
+
+/* =========================================
+   SUBMIT & UPLOAD FLOW
+========================================= */
+uploadButton.addEventListener("click", async () => {
+  const enrollmentId = enrollmentInput.value.trim();
+  const userName = usernameInput.value.trim();
+  const email = emailInput.value.trim();
+  const phone = phoneInput.value.trim();
+
+  // 1. Validate file in browser first
+  const fileCheck = validateFileInBrowser(selectedFile);
+  if (!fileCheck.valid) {
+    setStatus("error", escapeHtml(fileCheck.message));
+    showNotice(fileCheck.message, { title: "FILE CHECK FAILED" });
+    return;
+  }
+
+  // 2. Validate required enrollment number (exactly 12 digits)
+  if (!/^\d{12}$/.test(enrollmentId)) {
+    const msg = "Please enter a valid 12-digit Enrollment Number.";
+    setStatus("error", escapeHtml(msg));
+    showNotice(msg, { title: "INVALID ENROLLMENT" });
+    enrollmentInput.focus();
+    return;
+  }
+
+  // 3. Validate required user name
+  if (!userName) {
+    const msg = "Please enter your Name before uploading.";
+    setStatus("error", escapeHtml(msg));
+    showNotice(msg, { title: "NAME REQUIRED" });
+    usernameInput.focus();
+    return;
+  }
+
+  // Optional email format check (verification itself is completely optional)
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const msg = "The optional email address looks invalid. Please fix it or leave it empty.";
+    setStatus("error", escapeHtml(msg));
+    showNotice(msg, { title: "INVALID EMAIL" });
+    emailInput.focus();
+    return;
+  }
+
+  const originalFileName = selectedFile.name;
+  const generatedFileName = generateUniqueFileName(enrollmentId, originalFileName);
+
+  uploadButton.disabled = true;
+  uploadButton.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i>&nbsp; UPLOADING...`;
+  setStatus("info", `Uploading <strong>${escapeHtml(generatedFileName)}</strong> to Google Drive...`);
+
+  // Step 3 & 4: Upload to Google Drive and wait for response
+  let driveResult;
+  try {
+    driveResult = await uploadToGoogleDrive(selectedFile, generatedFileName, enrollmentId, userName);
+  } catch (driveError) {
+    console.error("Google Drive upload error:", driveError);
+    const errMsg = driveError.message || "Could not upload file to Google Drive. Please try again.";
+    setStatus("error", `Google Drive Error: ${escapeHtml(errMsg)}`);
+    showNotice(`Upload to Google Drive failed: ${errMsg}`, {
+      title: "UPLOAD FAILED",
+      typingDurationMs: 1800
+    });
+    uploadButton.disabled = false;
+    uploadButton.innerHTML = `<i class="fa-solid fa-arrow-up-from-bracket"></i>&nbsp; UPLOAD`;
+    return;
+  }
+
+  // Step 5: Drive succeeded — now save metadata to Firebase
+  setStatus("info", "File saved to Google Drive. Saving details to database...");
+
+  try {
+    await saveToFirebase({
+      enrollmentId,
+      userName,
+      originalFileName,
+      generatedFileName,
+      fileLink: driveResult.fileUrl,
+      fileId: driveResult.fileId,
+      fileSize: selectedFile.size,
+      mimeType: selectedFile.type || "application/octet-stream",
+      email,
+      phone
+    });
+
+    onUploadSuccess(driveResult.raw, driveResult.fileUrl);
+
+    showNotice("Your Notes Are Uploaded To Our Website. Now Your Notes are Live And Anyone Can Access It From Our Website", {
+      title: "UPLOADED SUCCESSFULLY",
+      typingDurationMs: 2200
+    });
+
+    setStatus(
+      "success",
+      `Uploaded successfully!<br><strong>Saved As:</strong> ${escapeHtml(generatedFileName)}<br><strong>Google Drive:</strong> <a href="${escapeHtml(driveResult.fileUrl)}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color);">Open File</a>`
+    );
+
+    resetSelection();
+    isEmailVerified = false;
+    generatedOtp = null;
+  } catch (firebaseError) {
+    console.error("Firebase save error:", firebaseError);
+    const fbMsg = firebaseError.message || "Unknown database error.";
+    setStatus(
+      "error",
+      `File uploaded to Google Drive, but saving to Firebase failed: ${escapeHtml(fbMsg)}`
+    );
+    showNotice(
+      `Your file was uploaded to Google Drive, but saving your details to Firebase failed: ${fbMsg}`,
+      {
+        title: "DATABASE ERROR",
+        typingDurationMs: 2000
+      }
+    );
+  } finally {
+    uploadButton.disabled = false;
+    uploadButton.innerHTML = `<i class="fa-solid fa-arrow-up-from-bracket"></i>&nbsp; UPLOAD`;
+  }
+});
+</script>
+</body>
+</html>
